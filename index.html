@@ -563,6 +563,22 @@
         </div>
       </div>
 
+      <!-- PEMUTAR MUSIK LATAR MINIMALIS -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://files.catbox.moe/n1e3r8.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button type="button" id="music-toggle" onclick="toggleMusic()"
+          aria-label="Putar atau Jeda Musik"
+          class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full glass-card border border-amber-400/30 hover:border-amber-400 text-zinc-100 shadow-xl transition group">
+    <span id="music-bars" class="flex items-end gap-0.5 h-3.5">
+      <span class="w-0.5 h-1.5 bg-amber-400 rounded-full transition-all"></span>
+      <span class="w-0.5 h-3 bg-amber-400 rounded-full transition-all"></span>
+      <span class="w-0.5 h-2 bg-amber-400 rounded-full transition-all"></span>
+    </span>
+    <span id="music-label" class="text-xs font-semibold text-zinc-200 group-hover:text-amber-300">Putar Musik</span>
+  </button>
+
   <script>
     // =========================================================================
     // PENGATURAN LINK GAMBAR (TEMPEL DIRECT LINK GAMBAR DARI IMGBB / POSTIMAGES / GITHUB / CLOUDINARY)
@@ -910,6 +926,54 @@
     renderGallery("all");
     renderRecap();
     initThreeBackground();
+
+    // Kontrol Musik Latar (Mendukung interaksi pertama pengguna)
+    const bgMusic = document.getElementById("bg-music");
+    const musicLabel = document.getElementById("music-label");
+    const musicBars = document.getElementById("music-bars");
+    let isPlaying = false;
+    let musicInterval = null;
+
+    bgMusic.volume = 0.35; // Volume nyaman (35%) agar tidak mengagetkan pengunjung
+
+    function setMusicUI(playing) {
+      isPlaying = playing;
+      musicLabel.textContent = playing ? "Jeda Musik" : "Putar Musik";
+      const bars = musicBars.querySelectorAll("span");
+      if (playing) {
+        musicInterval = setInterval(() => {
+          bars.forEach((b) => {
+            b.style.height = `${Math.floor(Math.random() * 10) + 4}px`;
+          });
+        }, 220);
+      } else {
+        clearInterval(musicInterval);
+        bars[0].style.height = "6px";
+        bars[1].style.height = "12px";
+        bars[2].style.height = "8px";
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        setMusicUI(false);
+      } else {
+        bgMusic.play().then(() => setMusicUI(true)).catch(() => {});
+      }
+    }
+
+    // Otomatis mulai memutar saat pengunjung pertama kali menyentuh/mengklik halaman
+    function autoStartMusicOnce() {
+      if (!isPlaying) {
+        bgMusic.play().then(() => setMusicUI(true)).catch(() => {});
+      }
+      document.removeEventListener("click", autoStartMusicOnce);
+      document.removeEventListener("touchstart", autoStartMusicOnce);
+    }
+    document.addEventListener("click", autoStartMusicOnce, { once: true });
+    document.addEventListener("touchstart", autoStartMusicOnce, { once: true });
+
   </script>
 </body>
 </html>
