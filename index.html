@@ -119,7 +119,7 @@
         <a href="#kontak" class="hover:text-amber-400 transition">Kontak</a>
       </nav>
       <div class="flex items-center gap-2.5">
-        <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+        <a href="./cv-maulana-yusuf.pdf" target="_blank" rel="noopener"
            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20">
           Download CV
         </a>
@@ -151,7 +151,7 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+            <a href="./cv-maulana-yusuf.pdf" target="_blank" rel="noopener"
                class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/25">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
               Download CV (PDF)
@@ -374,7 +374,7 @@
         </div>
 
         <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+          <a href="./cv-maulana-yusuf.pdf" target="_blank" rel="noopener"
              class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
             Download CV (PDF)
           </a>
@@ -416,72 +416,152 @@
 
   <!-- MODAL PRATINJAU CV -->
   <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white text-zinc-900 max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden my-8">
-      <div class="bg-zinc-900 text-white px-6 py-4 flex items-center justify-between">
-        <span class="font-bold text-sm">Pratinjau Curriculum Vitae — Maulana Yusuf</span>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">
-            Cetak / Simpan PDF
-          </button>
-          <button type="button" onclick="closeCvModal()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">
-            Tutup
-          </button>
-        </div>
-      </div>
-
-      <div id="cv-printable" class="p-8 space-y-6 text-sm leading-relaxed">
+       <div id="cv-printable" class="p-8 space-y-6 text-sm leading-relaxed">
+        <!-- Header Profil -->
         <div class="border-b border-zinc-200 pb-4">
-          <h2 class="text-2xl font-bold text-zinc-950">MAULANA YUSUF</h2>
-          <p class="text-amber-700 font-semibold mt-1">
-            Mahasiswa S1 Universitas Gunadarma | Project Manager | Digital Marketing | Founder Daily Dessert
+          <h2 class="text-2xl font-bold text-zinc-950 tracking-tight">MAULANA YUSUF</h2>
+          <p class="text-amber-700 font-bold text-xs uppercase tracking-wider mt-0.5">
+            MAHASISWA AKTIF
           </p>
-          <p class="text-xs text-zinc-600 mt-2">
-            Email: maulysf205@gmail.com &bull; Instagram: @xsuffy_ &bull; LinkedIn: Maulana Yusuf
+          <p class="text-xs text-zinc-600 mt-1.5">
+            Jln Lettu Napis 2, Ciledug Kota Tangerang | maulysf205@gmail.com | +6283159863138
           </p>
-        </div>
-
-        <div>
-          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Ringkasan Profesional</h3>
-          <p class="text-zinc-700">
-            Mahasiswa S1 Manajemen Universitas Gunadarma dengan pengalaman memimpin proyek bisnis kolaboratif, membangun unit ritel elektronik dan produk digital Premiumsuffy, serta mengelola strategi pemasaran digital dan branding kreatif.
+          <p class="text-zinc-700 text-xs mt-3 leading-relaxed">
+            Mahasiswa Manajemen Universitas Gunadarma yang memiliki kemampuan dalam administrasi, komunikasi, kerja sama tim, dan pengelolaan waktu. Memiliki pengalaman kerja serta organisasi yang membentuk kemampuan problem solving, adaptasi, dan tanggung jawab dalam menyelesaikan tugas.
           </p>
         </div>
 
+        <!-- Kemampuan Personal & Teknikal -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-800 mb-2">Kemampuan Personal</h3>
+            <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+              <li>Kepemimpinan &amp; Kemampuan Adaptasi</li>
+              <li>Komunikasi Efektif</li>
+              <li>Kerjasama Tim / Personal</li>
+            </ul>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-800 mb-2">Kemampuan Teknikal</h3>
+            <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+              <li>Social Media Management</li>
+              <li>Canva &amp; Graphic Design</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pendidikan -->
         <div>
-          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Pengalaman Proyek & Usaha</h3>
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between font-bold text-zinc-900">
-                <span>Project Manager — Daily Dessert</span>
-                <span class="text-xs font-normal text-zinc-500">2026</span>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pendidikan</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-bold text-zinc-900">Universitas Gunadarma</p>
+                <p class="text-zinc-700">S1 Manajemen</p>
               </div>
-              <p class="text-zinc-700 text-xs mt-0.5">Memimpin 7 anggota tim lintas divisi (Keuangan, Marketing, Produksi, Logistik) serta merancang sistem kalkulator HPP dan pelacakan kas digital.</p>
+              <span class="text-zinc-500 font-medium">Jun 2024 – Jun 2028</span>
             </div>
-            <div>
-              <div class="flex justify-between font-bold text-zinc-900">
-                <span>Founder — Daily Dessert</span>
-                <span class="text-xs font-normal text-zinc-500">2025 – Sekarang</span>
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-bold text-zinc-900">SMK Sumpah Pemuda</p>
+                <p class="text-zinc-700">Multimedia</p>
               </div>
-              <p class="text-zinc-700 text-xs mt-0.5">Mengelola operasional ritel elektronik, pemasaran digital, dan layanan produk digital.</p>
-            </div>
-            <div>
-              <div class="flex justify-between font-bold text-zinc-900">
-                <span>BEM Fakultas Ekonomi & Relawan Pajak — Universitas Gunadarma</span>
-                <span class="text-xs font-normal text-zinc-500">2026 – 2027</span>
-              </div>
-              <p class="text-zinc-700 text-xs mt-0.5">Aktif dalam organisasi kemahasiswaan, koordinasi kegiatan, dan program edukasi perpajakan.</p>
+              <span class="text-zinc-500 font-medium">Jun 2021 – Jun 2024</span>
             </div>
           </div>
         </div>
 
+        <!-- Pengalaman Kerja -->
         <div>
-          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Pendidikan & Keahlian</h3>
-          <p class="text-zinc-800 font-semibold">S1 Manajemen — Universitas Gunadarma</p>
-          <p class="text-xs text-zinc-600 mt-1">Project Management, Digital Marketing, Brand Strategy, Pemodelan Keuangan & HPP, Pengembangan Web Dasar.</p>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Kerja</h3>
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>3 Times Coffee</span>
+                <span class="font-medium text-zinc-500">Jun 2025 – Des 2025</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Menyiapkan serta membuat adonan roti tawar serta bolu gulung yang akan diproduksi.</li>
+                <li>Memastikan konsistensi rasa yang sesuai.</li>
+                <li>Memastikan alat-alat yang ingin dipakai dalam keadaan sterilisasi.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Prudential Indonesia</span>
+                <span class="font-medium text-zinc-500">Des 2024 – Jun 2025</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Menawarkan produk asuransi.</li>
+                <li>Membangun relasi dengan calon nasabah.</li>
+                <li>Memberikan rekomendasi produk.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>PT Home System Indonesia</span>
+                <span class="font-medium text-zinc-500">Jan 2024 – Jul 2024</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Melakukan stock opname.</li>
+                <li>Melakukan pengecekan pembelian pada akun marketplace.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengalaman Organisasi -->
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Organisasi</h3>
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Duta Parlemen Muda Indonesia</span>
+                <span class="font-medium text-zinc-500">Jun 2026 – Jun 2027</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Memahami fungsi lembaga legislatif seperti Dewan Perwakilan Rakyat Republik Indonesia.</li>
+                <li>Mengembangkan kemampuan advokasi dan pemecahan masalah sosial.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Brand Ambassador GGSN ACADEMY</span>
+                <span class="font-medium text-zinc-500">Jun 2026 – Des 2026</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Mengajak lebih banyak anak muda untuk ikut kegiatan pengembangan diri dan pendidikan.</li>
+                <li>Menambah koneksi dengan mentor maupun komunitas.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Militan Gensmart</span>
+                <span class="font-medium text-zinc-500">Mei 2026 – Des 2026</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Memberikan edukasi tentang pendidikan dan pengembangan diri.</li>
+                <li>Mengembangkan potensi pemuda Indonesia.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikasi & Pelatihan -->
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2">Sertifikasi &amp; Pelatihan</h3>
+          <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+            <li>LSP – Membangun SDM Kompeten Berdaya Saing Tinggi di Era Industri 4.0</li>
+            <li>SIW – Sharia Investment Week IDX 2026</li>
+            <li>GI – Pengenalan Analisis Fundamental</li>
+            <li>LSP – Effective Team Management and Strategic Communication for Organizational Performance</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
 
   <script>
     // =========================================================================
