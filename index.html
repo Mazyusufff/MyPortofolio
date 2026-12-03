@@ -520,6 +520,125 @@
               <div class="flex justify-between font-bold text-zinc-900">
                 <span>Duta Parlemen Muda Indonesia</span>
                 <span class="font-medium text-zinc-500">Jun 2026 – Jun 2027</span>
+  <!-- MODAL PRATINJAU CV -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-zinc-900 max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="bg-zinc-900 text-white px-6 py-4 flex items-center justify-between">
+        <span class="font-bold text-sm">Pratinjau Curriculum Vitae — Maulana Yusuf</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" onclick="closeCvModal()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">
+            Tutup &times;
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-printable" class="p-8 space-y-6 text-sm leading-relaxed">
+        <!-- Header Profil -->
+        <div class="border-b border-zinc-200 pb-4">
+          <h2 class="text-2xl font-bold text-zinc-950 tracking-tight">MAULANA YUSUF</h2>
+          <p class="text-amber-700 font-bold text-xs uppercase tracking-wider mt-0.5">
+            MAHASISWA AKTIF
+          </p>
+          <p class="text-xs text-zinc-600 mt-1.5">
+            Jln Lettu Napis 2, Ciledug Kota Tangerang | maulysf205@gmail.com | +6283159863138
+          </p>
+          <p class="text-zinc-700 text-xs mt-3 leading-relaxed">
+            Mahasiswa Manajemen Universitas Gunadarma yang memiliki kemampuan dalam administrasi, komunikasi, kerja sama tim, dan pengelolaan waktu. Memiliki pengalaman kerja serta organisasi yang membentuk kemampuan problem solving, adaptasi, dan tanggung jawab dalam menyelesaikan tugas.
+          </p>
+        </div>
+
+        <!-- Kemampuan Personal & Teknikal -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-800 mb-2">Kemampuan Personal</h3>
+            <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+              <li>Kepemimpinan &amp; Kemampuan Adaptasi</li>
+              <li>Komunikasi Efektif</li>
+              <li>Kerjasama Tim / Personal</li>
+            </ul>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-800 mb-2">Kemampuan Teknikal</h3>
+            <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+              <li>Social Media Management</li>
+              <li>Canva &amp; Graphic Design</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pendidikan -->
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pendidikan</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-bold text-zinc-900">Universitas Gunadarma</p>
+                <p class="text-zinc-700">S1 Manajemen</p>
+              </div>
+              <span class="text-zinc-500 font-medium">Jun 2024 – Jun 2028</span>
+            </div>
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-bold text-zinc-900">SMK Sumpah Pemuda</p>
+                <p class="text-zinc-700">Multimedia</p>
+              </div>
+              <span class="text-zinc-500 font-medium">Jun 2021 – Jun 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengalaman Kerja -->
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Kerja</h3>
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>3 Times Coffee</span>
+                <span class="font-medium text-zinc-500">Jun 2025 – Des 2025</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Menyiapkan serta membuat adonan roti tawar serta bolu gulung yang akan diproduksi.</li>
+                <li>Memastikan konsistensi rasa yang sesuai.</li>
+                <li>Memastikan alat-alat yang ingin dipakai dalam keadaan sterilisasi.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Prudential Indonesia</span>
+                <span class="font-medium text-zinc-500">Des 2024 – Jun 2025</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Menawarkan produk asuransi.</li>
+                <li>Membangun relasi dengan calon nasabah.</li>
+                <li>Memberikan rekomendasi produk.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>PT Home System Indonesia</span>
+                <span class="font-medium text-zinc-500">Jan 2024 – Jul 2024</span>
+              </div>
+              <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
+                <li>Melakukan stock opname.</li>
+                <li>Melakukan pengecekan pembelian pada akun marketplace.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengalaman Organisasi -->
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Organisasi</h3>
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Duta Parlemen Muda Indonesia</span>
+                <span class="font-medium text-zinc-500">Jun 2026 – Jun 2027</span>
               </div>
               <ul class="list-disc list-inside text-zinc-700 mt-1 space-y-0.5">
                 <li>Memahami fungsi lembaga legislatif seperti Dewan Perwakilan Rakyat Republik Indonesia.</li>
@@ -562,8 +681,10 @@
           </ul>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- PEMUTAR MUSIK LATAR MINIMALIS -->
+  <!-- PEMUTAR MUSIK LATAR MINIMALIS -->
   <audio id="bg-music" loop preload="auto">
     <source src="https://files.catbox.moe/n1e3r8.mp3" type="audio/mpeg" />
   </audio>
