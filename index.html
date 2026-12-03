@@ -13,15 +13,41 @@
   <style>
     :root {
       --bg-primary: #09090b;
-      --accent-gold: #f59e0b;
-      --accent-amber: #fbbf24;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --glass-bg: rgba(24, 24, 27, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(9, 9, 11, 0.78);
+      --surface-sub: rgba(24, 24, 27, 0.82);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --stack-1: rgba(39, 39, 42, 0.95);
+      --stack-2: rgba(39, 39, 42, 0.85);
+      --card-lanyard-bg: linear-gradient(155deg, rgba(28, 28, 33, 0.94), rgba(14, 14, 17, 0.96));
     }
+
+    html.light-theme {
+      --bg-primary: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --surface-sub: rgba(255, 255, 255, 0.92);
+      --chip-bg: rgba(15, 23, 42, 0.06);
+      --stack-1: rgba(241, 245, 249, 0.96);
+      --stack-2: rgba(226, 232, 240, 0.9);
+      --card-lanyard-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.98));
+    }
+
     * { box-sizing: border-box; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-primary);
-      color: #f4f4f5;
+      color: var(--text-main);
       overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
     h1, h2, h3, .font-display {
       font-family: 'Space Grotesk', sans-serif;
@@ -34,19 +60,103 @@
       z-index: 0;
       pointer-events: none;
     }
+    #cursor-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+    }
     .glass-card {
-      background: rgba(24, 24, 27, 0.65);
+      background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background-color 0.3s ease, border-color 0.25s ease, box-shadow 0.3s ease;
     }
+    .site-header {
+      background: var(--nav-bg);
+      border-color: var(--glass-border);
+    }
+    .sub-card {
+      background: var(--surface-sub);
+      border-color: var(--glass-border);
+    }
+    .chip-badge {
+      background: var(--chip-bg);
+    }
+
+    /* Penyesuaian warna teks otomatis saat Light Theme aktif */
+    html.light-theme .text-white { color: #0f172a !important; }
+    html.light-theme .text-zinc-100,
+    html.light-theme .text-zinc-200 { color: #1e293b !important; }
+    html.light-theme .text-zinc-300 { color: #334155 !important; }
+    html.light-theme .text-zinc-400 { color: #475569 !important; }
+    html.light-theme .text-zinc-500 { color: #64748b !important; }
+    html.light-theme .text-amber-300 { color: #b45309 !important; }
+    html.light-theme .text-amber-400 { color: #d97706 !important; }
+    html.light-theme .border-white\/10,
+    html.light-theme .border-white\/15 { border-color: rgba(15, 23, 42, 0.12) !important; }
+    html.light-theme .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.05) !important; }
+    html.light-theme #lightbox-modal .text-white { color: #ffffff !important; }
+    html.light-theme #cv-modal .bg-zinc-900.text-white { color: #ffffff !important; }
+
+    /* Lanyard ID Card Interaktif */
+    #idcard-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 510px;
+      display: flex;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #lanyard-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+    #id-card-body {
+      position: absolute;
+      top: 108px;
+      width: 272px;
+      border-radius: 22px;
+      background: var(--card-lanyard-bg);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      cursor: grab;
+      touch-action: none;
+      z-index: 3;
+      transform-origin: 50% 0%;
+      will-change: transform;
+      overflow: hidden;
+    }
+    #id-card-body:active {
+      cursor: grabbing;
+      border-color: rgba(251, 191, 36, 0.8);
+    }
+    .id-card-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 45%, rgba(245,158,11,0.08) 100%);
+      pointer-events: none;
+    }
+
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, border-color 0.25s ease;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, background-color 0.3s ease;
     }
     .tilt-card:hover {
-      border-color: rgba(245, 158, 11, 0.45);
+      border-color: rgba(245, 158, 11, 0.55);
     }
     /* Efek Tumpukan 5 Foto */
     .photo-stack {
@@ -57,8 +167,8 @@
       position: absolute;
       inset: 0;
       border-radius: 1rem;
-      background: rgba(39, 39, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--stack-2);
+      border: 1px solid var(--glass-border);
       transform: translate(10px, -10px) rotate(3deg);
       transition: transform 0.35s ease;
       z-index: 1;
@@ -67,8 +177,8 @@
       position: absolute;
       inset: 0;
       border-radius: 1rem;
-      background: rgba(39, 39, 42, 0.95);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: var(--stack-1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
       transform: translate(5px, -5px) rotate(1.5deg);
       transition: transform 0.35s ease;
       z-index: 2;
@@ -104,10 +214,13 @@
   <!-- Latar Belakang 3D Three.js -->
   <canvas id="bg-canvas"></canvas>
 
+  <!-- Canvas Animasi Kursor & Sentuhan (Laptop + HP) -->
+  <canvas id="cursor-canvas"></canvas>
+
   <!-- Navbar -->
-  <header class="fixed top-0 inset-x-0 z-40 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl">
+  <header class="site-header fixed top-0 inset-x-0 z-40 border-b backdrop-blur-xl transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#beranda" class="font-display font-bold text-lg tracking-tight flex items-center gap-2">
+      <a href="#beranda" class="font-display font-bold text-lg tracking-tight flex items-center gap-2 text-white">
         <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24]"></span>
         <span>Maulana<span class="text-amber-400">.</span>Yusuf</span>
       </a>
@@ -118,7 +231,20 @@
         <a href="#recap" class="hover:text-amber-400 transition">Recap Kegiatan</a>
         <a href="#kontak" class="hover:text-amber-400 transition">Kontak</a>
       </nav>
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <!-- Tombol Tema Gelap / Terang -->
+        <button type="button" id="theme-toggle" onclick="toggleTheme()"
+                aria-label="Ganti Tema Gelap atau Terang"
+                title="Ganti Tema Gelap / Terang"
+                class="p-2 rounded-xl glass-card hover:border-amber-400/60 text-zinc-200 transition flex items-center justify-center">
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-amber-600 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
         <a href="./cv-maulana-yusuf.pdf" target="_blank" rel="noopener"
            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20">
           Download CV
@@ -130,8 +256,8 @@
   <main class="relative z-10">
 
     <!-- HERO SECTION -->
-    <section id="beranda" class="min-h-screen pt-28 pb-16 px-5 flex items-center">
-      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+    <section id="beranda" class="min-h-screen pt-24 pb-16 px-5 flex items-center">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -139,7 +265,7 @@
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white">
-            Hallo, Saya <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">Maulana Yusuf</span>
+            Hallo, Saya <span class="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 bg-clip-text text-transparent">Maulana Yusuf</span>
           </h1>
 
           <p class="text-base sm:text-lg font-medium text-zinc-200 leading-relaxed">
@@ -167,19 +293,109 @@
           </div>
         </div>
 
-        <!-- Kartu Profil 3D -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="tilt-card glass-card rounded-3xl p-5 w-full max-w-sm relative group">
-            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
-              <img id="profile-img" src=""
-                   alt="Maulana Yusuf"
-                   class="w-full h-full object-cover object-top" />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent p-5">
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-zinc-950 text-xs font-bold mb-1.5">
-                  Project Manager
-                </span>
-                <h2 class="text-lg font-bold text-white">Maulana Yusuf</h2>
-                <p class="text-xs text-zinc-300">Universitas Gunadarma</p>
+        <!-- KARTU ID LANYARD INTERAKTIF (BISA DITARIK & BERAYUN FISIKA PEGAS) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div id="idcard-stage">
+            <!-- Tali Lanyard + Pengait Logam SVG -->
+            <svg id="lanyard-svg" viewBox="0 0 340 510">
+              <defs>
+                <linearGradient id="strapGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#18181b" />
+                  <stop offset="50%" stop-color="#27272a" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+                <linearGradient id="strapGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#09090b" />
+                  <stop offset="60%" stop-color="#3f3f46" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+                <linearGradient id="metalClip" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#71717a" />
+                  <stop offset="50%" stop-color="#f4f4f5" />
+                  <stop offset="100%" stop-color="#52525b" />
+                </linearGradient>
+              </defs>
+              <!-- Tali Kiri & Kanan -->
+              <path id="strap-left" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="url(#strapGradLeft)" stroke-width="15" stroke-linecap="round" />
+              <path id="strap-right" d="M 208 -12 Q 190 48 170 104" fill="none" stroke="url(#strapGradRight)" stroke-width="15" stroke-linecap="round" />
+              <!-- Garis Jahitan Emas pada Tali -->
+              <path id="strap-stitch" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.7" />
+              <!-- Ring & Pengait Logam -->
+              <g id="lanyard-clip" transform="translate(170, 104)">
+                <circle cx="0" cy="-4" r="7" fill="none" stroke="url(#metalClip)" stroke-width="3" />
+                <rect x="-7" y="1" width="14" height="13" rx="3" fill="url(#metalClip)" />
+              </g>
+            </svg>
+
+            <!-- Badan Kartu ID Card -->
+            <div id="id-card-body">
+              <div class="id-card-sheen"></div>
+
+              <!-- Lubang Slot Lanyard di Atas Kartu -->
+              <div class="pt-3 pb-2 px-4 flex flex-col items-center border-b border-white/10">
+                <div class="w-12 h-2 rounded-full bg-zinc-950/90 border border-amber-400/40 shadow-inner mb-2"></div>
+                <div class="w-full flex items-center justify-between text-[10px] font-bold tracking-widest uppercase">
+                  <span class="text-amber-400 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+                    OFFICIAL PASS
+                  </span>
+                  <span class="text-zinc-400 font-mono">ID • 2026</span>
+                </div>
+              </div>
+
+              <!-- Header Role Besar ala Lanyard Event -->
+              <div class="px-4 pt-3 pb-2 text-center">
+                <p class="font-display font-extrabold text-xl tracking-wider uppercase text-white leading-none">
+                  PROJECT <span class="text-amber-400">MANAGER</span>
+                </p>
+                <p class="text-[10px] tracking-[0.22em] uppercase text-zinc-400 mt-1">
+                  Digital Marketing • Founder
+                </p>
+              </div>
+
+              <!-- Foto Profil di Dalam ID Card -->
+              <div class="px-4 py-1.5">
+                <div class="relative aspect-[4/4.3] rounded-xl overflow-hidden bg-zinc-900 border border-amber-400/30 shadow-lg">
+                  <img id="profile-img" src=""
+                       alt="Maulana Yusuf"
+                       draggable="false"
+                       class="w-full h-full object-cover object-top pointer-events-none" />
+                  <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-zinc-950/90 to-transparent"></div>
+                  <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-500 text-zinc-950 text-[10px] font-extrabold tracking-wide uppercase">
+                    Verified
+                  </span>
+                </div>
+              </div>
+
+              <!-- Identitas Bawah & Barcode -->
+              <div class="px-4 pt-2 pb-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="text-base font-bold text-white leading-tight">Maulana Yusuf</h2>
+                    <p class="text-[11px] text-zinc-400">Universitas Gunadarma</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[9px] uppercase tracking-wider text-zinc-400">Brand</span>
+                    <span class="text-[11px] font-bold text-amber-400">Premiumsuffy</span>
+                  </div>
+                </div>
+
+                <!-- Hiasan Barcode Minimalis -->
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-[2px] h-4 opacity-75">
+                    <span class="w-[2px] h-full bg-amber-400"></span>
+                    <span class="w-[1px] h-full bg-zinc-400"></span>
+                    <span class="w-[3px] h-full bg-amber-400"></span>
+                    <span class="w-[1px] h-full bg-zinc-400"></span>
+                    <span class="w-[2px] h-full bg-zinc-300"></span>
+                    <span class="w-[1px] h-full bg-amber-400"></span>
+                    <span class="w-[3px] h-full bg-zinc-300"></span>
+                    <span class="w-[2px] h-full bg-amber-400"></span>
+                    <span class="w-[1px] h-full bg-zinc-400"></span>
+                    <span class="w-[2px] h-full bg-zinc-300"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-zinc-400">Tarik kartu &amp; lepaskan</span>
+                </div>
               </div>
             </div>
           </div>
@@ -241,9 +457,9 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Manajemen Tim</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Kalkulator HPP</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Web App</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Manajemen Tim</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Kalkulator HPP</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Web App</span>
             </div>
           </article>
 
@@ -259,9 +475,9 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Brand Building</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Ritel Elektronik</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">E-Commerce</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Brand Building</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Ritel Elektronik</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">E-Commerce</span>
             </div>
           </article>
 
@@ -277,9 +493,9 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Social Media Strategy</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Visual Branding</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Campaign</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Social Media Strategy</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Visual Branding</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Campaign</span>
             </div>
           </article>
 
@@ -295,9 +511,9 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-2 pt-2">
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Leadership</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Public Speaking</span>
-              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Manajemen Event</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Leadership</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Public Speaking</span>
+              <span class="text-xs px-2.5 py-1 rounded-md chip-badge text-zinc-300">Manajemen Event</span>
             </div>
           </article>
         </div>
@@ -349,7 +565,7 @@
         </div>
 
         <div class="grid sm:grid-cols-3 gap-4 text-left">
-          <div class="rounded-2xl bg-zinc-900/80 border border-white/10 p-5 space-y-2">
+          <div class="rounded-2xl sub-card border p-5 space-y-2">
             <span class="text-xs font-semibold text-amber-400">Email</span>
             <p class="text-sm font-bold text-white break-all">maulysf205@gmail.com</p>
             <div class="flex items-center gap-3 pt-1">
@@ -359,14 +575,14 @@
           </div>
 
           <a href="https://instagram.com/xsuffy_" target="_blank" rel="noopener noreferrer"
-             class="rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 space-y-2 transition block">
+             class="rounded-2xl sub-card border hover:border-amber-400/60 p-5 space-y-2 transition block">
             <span class="text-xs font-semibold text-amber-400">Instagram</span>
             <p class="text-sm font-bold text-white">@xsuffy_</p>
             <p class="text-xs text-zinc-400 pt-1">Kunjungi Profil &rarr;</p>
           </a>
 
           <a href="https://www.linkedin.com/search/results/all/?keywords=Maulana%20Yusuf" target="_blank" rel="noopener noreferrer"
-             class="rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 space-y-2 transition block">
+             class="rounded-2xl sub-card border hover:border-amber-400/60 p-5 space-y-2 transition block">
             <span class="text-xs font-semibold text-amber-400">LinkedIn</span>
             <p class="text-sm font-bold text-white">Maulana Yusuf</p>
             <p class="text-xs text-zinc-400 pt-1">Lihat Koneksi &rarr;</p>
@@ -430,7 +646,6 @@
       </div>
 
       <div id="cv-printable" class="p-8 space-y-6 text-sm leading-relaxed">
-        <!-- Header Profil -->
         <div class="border-b border-zinc-200 pb-4">
           <h2 class="text-2xl font-bold text-zinc-950 tracking-tight">MAULANA YUSUF</h2>
           <p class="text-amber-700 font-bold text-xs uppercase tracking-wider mt-0.5">
@@ -444,7 +659,6 @@
           </p>
         </div>
 
-        <!-- Kemampuan Personal & Teknikal -->
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
             <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-800 mb-2">Kemampuan Personal</h3>
@@ -463,7 +677,6 @@
           </div>
         </div>
 
-        <!-- Pendidikan -->
         <div>
           <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pendidikan</h3>
           <div class="space-y-2.5 text-xs">
@@ -484,7 +697,6 @@
           </div>
         </div>
 
-        <!-- Pengalaman Kerja -->
         <div>
           <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Kerja</h3>
           <div class="space-y-3.5 text-xs">
@@ -525,7 +737,6 @@
           </div>
         </div>
 
-        <!-- Pengalaman Organisasi -->
         <div>
           <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2.5">Pengalaman Organisasi</h3>
           <div class="space-y-3.5 text-xs">
@@ -564,7 +775,6 @@
           </div>
         </div>
 
-        <!-- Sertifikasi & Pelatihan -->
         <div>
           <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-200 pb-1 mb-2">Sertifikasi &amp; Pelatihan</h3>
           <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
@@ -595,6 +805,50 @@
   </button>
 
   <script>
+    // =========================================================================
+    // PENGATURAN TEMA GELAP / TERANG (DARK / LIGHT MODE)
+    // =========================================================================
+    let threeMeshMat = null;
+    let threeParticlesMat = null;
+
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const iconSun = document.getElementById("icon-sun");
+      const iconMoon = document.getElementById("icon-moon");
+
+      if (theme === "light") {
+        htmlEl.classList.add("light-theme");
+        iconSun.classList.add("hidden");
+        iconMoon.classList.remove("hidden");
+        if (threeMeshMat) {
+          threeMeshMat.color.setHex(0xd97706);
+          threeMeshMat.opacity = 0.22;
+        }
+        if (threeParticlesMat) {
+          threeParticlesMat.color.setHex(0xb45309);
+          threeParticlesMat.opacity = 0.45;
+        }
+      } else {
+        htmlEl.classList.remove("light-theme");
+        iconSun.classList.remove("hidden");
+        iconMoon.classList.add("hidden");
+        if (threeMeshMat) {
+          threeMeshMat.color.setHex(0xf59e0b);
+          threeMeshMat.opacity = 0.16;
+        }
+        if (threeParticlesMat) {
+          threeParticlesMat.color.setHex(0xfbbf24);
+          threeParticlesMat.opacity = 0.5;
+        }
+      }
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.contains("light-theme");
+      applyTheme(isLight ? "dark" : "light");
+    }
+
     const IMAGE_LINKS = {
       profil: "https://files.catbox.moe/0041ff.jpg",
       galeri: [
@@ -712,6 +966,245 @@
 
     const profileImg = document.getElementById("profile-img");
     applySmartImage(profileImg, IMAGE_LINKS.profil, "IMAGE_LINKS.profil");
+
+    // =========================================================================
+    // FISIKA PEGAS ID CARD LANYARD INTERAKTIF (BISA DITARIK & BERAYUN)
+    // =========================================================================
+    function initInteractiveIdCard() {
+      const card = document.getElementById("id-card-body");
+      const strapLeft = document.getElementById("strap-left");
+      const strapRight = document.getElementById("strap-right");
+      const strapStitch = document.getElementById("strap-stitch");
+      const clip = document.getElementById("lanyard-clip");
+      if (!card || !strapLeft) return;
+
+      const anchorX = 170;
+      const anchorY = 104;
+      let posX = 0, posY = 0;
+      let velX = 0, velY = 0;
+      let rotZ = 0, velRotZ = 0;
+      let isDragging = false;
+      let startPointerX = 0, startPointerY = 0;
+      let startPosX = 0, startPosY = 0;
+      let timeTick = 0;
+
+      card.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        card.setPointerCapture(e.pointerId);
+        startPointerX = e.clientX;
+        startPointerY = e.clientY;
+        startPosX = posX;
+        startPosY = posY;
+        velX = 0;
+        velY = 0;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startPointerX;
+        const dy = e.clientY - startPointerY;
+        // Batas tarikan elastis agar tetap nyaman di layar HP & Laptop
+        posX = Math.max(-135, Math.min(135, startPosX + dx));
+        posY = Math.max(-45, Math.min(130, startPosY + dy));
+      });
+
+      function releaseCard(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e && e.pointerId && card.hasPointerCapture(e.pointerId)) {
+          card.releasePointerCapture(e.pointerId);
+        }
+      }
+      window.addEventListener("pointerup", releaseCard);
+      window.addEventListener("pointercancel", releaseCard);
+
+      function updatePhysics() {
+        requestAnimationFrame(updatePhysics);
+        timeTick += 0.035;
+
+        if (!isDragging) {
+          // Ayunan angin lembut saat diam + gaya pegas kembali ke posisi awal
+          const idleSwayX = Math.sin(timeTick) * 3.5;
+          const springK = 0.085;
+          const damping = 0.84;
+
+          const forceX = (idleSwayX - posX) * springK;
+          const forceY = (0 - posY) * springK;
+
+          velX = (velX + forceX) * damping;
+          velY = (velY + forceY) * damping;
+
+          posX += velX;
+          posY += velY;
+        }
+
+        // Sudut ayunan kartu mengikuti tarikan horizontal & kecepatan
+        const targetRot = -posX * 0.14 - velX * 0.45;
+        velRotZ = (velRotZ + (targetRot - rotZ) * 0.15) * 0.8;
+        rotZ += velRotZ;
+
+        const tiltY = Math.max(-18, Math.min(18, posX * 0.14));
+        const tiltX = Math.max(-14, Math.min(14, -posY * 0.1));
+
+        card.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotateZ(${rotZ}deg) perspective(800px) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+
+        // Update titik ujung tali lanyard mengikuti posisi atas kartu
+        const tipX = anchorX + posX;
+        const tipY = anchorY + posY;
+        const ctrlLeftX = 145 + posX * 0.45;
+        const ctrlLeftY = 48 + posY * 0.35;
+        const ctrlRightX = 195 + posX * 0.45;
+        const ctrlRightY = 48 + posY * 0.35;
+
+        const leftPath = `M 132 -12 Q ${ctrlLeftX} ${ctrlLeftY} ${tipX} ${tipY}`;
+        const rightPath = `M 208 -12 Q ${ctrlRightX} ${ctrlRightY} ${tipX} ${tipY}`;
+
+        strapLeft.setAttribute("d", leftPath);
+        strapStitch.setAttribute("d", leftPath);
+        strapRight.setAttribute("d", rightPath);
+        clip.setAttribute("transform", `translate(${tipX}, ${tipY}) rotate(${rotZ * 0.6})`);
+      }
+
+      updatePhysics();
+    }
+
+    // =========================================================================
+    // ANIMASI KURSOR (LAPTOP) & EFEK SENTUHAN PARTIKEL CAHAYA (HP)
+    // =========================================================================
+    function initCursorAndTouchFX() {
+      const canvas = document.getElementById("cursor-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const ripples = [];
+      let mouse = { x: -200, y: -200, active: false };
+      let ring = { x: -200, y: -200 };
+      const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+      function spawnParticles(x, y, count = 3) {
+        const isLight = document.documentElement.classList.contains("light-theme");
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 1.8 + 0.4;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.3,
+            size: Math.random() * 2.6 + 1.2,
+            alpha: 1,
+            color: isLight ? "217, 119, 6" : "251, 191, 36"
+          });
+        }
+      }
+
+      function spawnRipple(x, y) {
+        const isLight = document.documentElement.classList.contains("light-theme");
+        ripples.push({
+          x,
+          y,
+          radius: 4,
+          maxRadius: 46,
+          alpha: 0.75,
+          color: isLight ? "217, 119, 6" : "251, 191, 36"
+        });
+      }
+
+      // Event Mouse (Laptop / Desktop)
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+        spawnParticles(e.clientX, e.clientY, 2);
+      });
+
+      window.addEventListener("mousedown", (e) => {
+        spawnRipple(e.clientX, e.clientY);
+        spawnParticles(e.clientX, e.clientY, 8);
+      });
+
+      // Event Sentuhan (HP / Tablet)
+      window.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        spawnRipple(t.clientX, t.clientY);
+        spawnParticles(t.clientX, t.clientY, 8);
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        spawnParticles(t.clientX, t.clientY, 2);
+      }, { passive: true });
+
+      function animateFX() {
+        requestAnimationFrame(animateFX);
+        ctx.clearRect(0, 0, width, height);
+
+        // Cincin kursor lembut khusus perangkat pointer presisi (Laptop/PC)
+        if (!isTouchDevice && mouse.active) {
+          ring.x += (mouse.x - ring.x) * 0.22;
+          ring.y += (mouse.y - ring.y) * 0.22;
+          const isLight = document.documentElement.classList.contains("light-theme");
+          const strokeRGB = isLight ? "217, 119, 6" : "251, 191, 36";
+
+          ctx.beginPath();
+          ctx.arc(ring.x, ring.y, 16, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${strokeRGB}, 0.55)`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${strokeRGB}, 0.9)`;
+          ctx.fill();
+        }
+
+        // Update & gambar gelombang klik/tap (Ripple)
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += 2.2;
+          r.alpha -= 0.035;
+          if (r.alpha <= 0) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${r.color}, ${r.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Update & gambar partikel cahaya emas
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= 0.032;
+          p.size *= 0.97;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      animateFX();
+    }
 
     function renderGallery(filter = "all") {
       const grid = document.getElementById("gallery-grid");
@@ -873,13 +1366,13 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
       const geo = new THREE.IcosahedronGeometry(5.5, 1);
-      const mat = new THREE.MeshBasicMaterial({
+      threeMeshMat = new THREE.MeshBasicMaterial({
         color: 0xf59e0b,
         wireframe: true,
         transparent: true,
         opacity: 0.16
       });
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh = new THREE.Mesh(geo, threeMeshMat);
       mesh.position.set(5, 0, -2);
       scene.add(mesh);
 
@@ -890,13 +1383,13 @@
         positions[i] = (Math.random() - 0.5) * 45;
       }
       particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      const particlesMat = new THREE.PointsMaterial({
+      threeParticlesMat = new THREE.PointsMaterial({
         color: 0xfbbf24,
         size: 0.08,
         transparent: true,
         opacity: 0.5
       });
-      const particles = new THREE.Points(particlesGeo, particlesMat);
+      const particles = new THREE.Points(particlesGeo, threeParticlesMat);
       scene.add(particles);
 
       let mouseX = 0, mouseY = 0;
@@ -926,6 +1419,12 @@
     renderGallery("all");
     renderRecap();
     initThreeBackground();
+    initInteractiveIdCard();
+    initCursorAndTouchFX();
+
+    // Terapkan tema tersimpan saat halaman dibuka
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    applyTheme(savedTheme);
 
     // Kontrol Musik Latar
     const bgMusic = document.getElementById("bg-music");
