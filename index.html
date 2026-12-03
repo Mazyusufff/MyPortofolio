@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maulana Yusuf — Portofolio 3D Interaktif</title>
+  <meta name="description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder Daily Dessert." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --accent-gold: #f59e0b;
+      --accent-amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease;
+    }
+    .tilt-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    /* Efek Tumpukan 5 Foto */
+    .photo-stack {
+      position: relative;
+      perspective: 1000px;
+    }
+    .photo-stack .stack-layer-2 {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: rgba(39, 39, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translate(10px, -10px) rotate(3deg);
+      transition: transform 0.35s ease;
+      z-index: 1;
+    }
+    .photo-stack .stack-layer-1 {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: rgba(39, 39, 42, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      transform: translate(5px, -5px) rotate(1.5deg);
+      transition: transform 0.35s ease;
+      z-index: 2;
+    }
+    .photo-stack:hover .stack-layer-2 {
+      transform: translate(16px, -16px) rotate(5deg);
+    }
+    .photo-stack:hover .stack-layer-1 {
+      transform: translate(8px, -8px) rotate(2.5deg);
+    }
+    .photo-stack .stack-front {
+      position: relative;
+      z-index: 3;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #cv-printable, #cv-printable * { visibility: visible; }
+      #cv-printable {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Latar Belakang 3D Three.js -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#beranda" class="font-display font-bold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24]"></span>
+        <span>Maulana<span class="text-amber-400">.</span>Yusuf</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#tentang" class="hover:text-amber-400 transition">Tentang</a>
+        <a href="#proyek" class="hover:text-amber-400 transition">Proyek</a>
+        <a href="#galeri" class="hover:text-amber-400 transition">Galeri</a>
+        <a href="#recap" class="hover:text-amber-400 transition">Recap Kegiatan</a>
+        <a href="#kontak" class="hover:text-amber-400 transition">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+           class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20">
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="min-h-screen pt-28 pb-16 px-5 flex items-center">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Portofolio Resmi
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white">
+            Hallo, Saya <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">Maulana Yusuf</span>
+          </h1>
+
+          <p class="text-base sm:text-lg font-medium text-zinc-200 leading-relaxed">
+            Mahasiswa S1 Universitas Gunadarma <span class="text-amber-400 mx-1.5">|</span> Project Manager <span class="text-amber-400 mx-1.5">|</span> Digital Marketing <span class="text-amber-400 mx-1.5">|</span> Founder Daily Dessert
+          </p>
+
+          <p class="text-zinc-400 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Berfokus pada manajemen proyek bisnis kolaboratif, strategi pemasaran digital, pengembangan merek kreatif, serta pengelolaan produk digital dan ritel elektronik.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+               class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/25">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              Download CV (PDF)
+            </a>
+            <button type="button" onclick="openCvModal()"
+               class="px-5 py-3.5 rounded-xl glass-card hover:border-amber-400/50 text-zinc-100 font-semibold text-sm transition">
+              Pratinjau CV
+            </button>
+            <a href="#galeri"
+               class="px-5 py-3.5 rounded-xl border border-white/10 hover:bg-white/5 text-zinc-300 font-semibold text-sm transition">
+              Lihat Dokumentasi
+            </a>
+          </div>
+        </div>
+
+        <!-- Kartu Profil 3D -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="tilt-card glass-card rounded-3xl p-5 w-full max-w-sm relative group">
+            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+              <img id="profile-img" src=""
+                   alt="Maulana Yusuf"
+                   class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent p-5">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-zinc-950 text-xs font-bold mb-1.5">
+                  Project Manager
+                </span>
+                <h2 class="text-lg font-bold text-white">Maulana Yusuf</h2>
+                <p class="text-xs text-zinc-300">Universitas Gunadarma</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG & KOMPETENSI -->
+    <section id="tentang" class="py-20 px-5">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="max-w-2xl">
+          <p class="text-amber-400 text-xs font-bold uppercase tracking-widest mb-2">Profil & Fokus Utama</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Menggabungkan Manajemen Bisnis, Pemasaran Digital & Eksekusi Produk</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="tilt-card glass-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold">01</div>
+            <h3 class="text-lg font-bold text-white">Project Management</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Mengkoordinasikan tim lintas divisi (Keuangan, Marketing, Produksi, dan Logistik) dengan target operasional yang terukur.</p>
+          </div>
+          <div class="tilt-card glass-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold">02</div>
+            <h3 class="text-lg font-bold text-white">Digital Marketing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Merancang kampanye media sosial, identitas merek, desain materi promosi visual, dan strategi pertumbuhan audiens.</p>
+          </div>
+          <div class="tilt-card glass-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold">03</div>
+            <h3 class="text-lg font-bold text-white">Founder Daily Dessert</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Membangun dan mengelola unit usaha ritel elektronik serta ekosistem produk digital berbasis kebutuhan pelanggan.</p>
+          </div>
+          <div class="tilt-card glass-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold">04</div>
+            <h3 class="text-lg font-bold text-white">Web & Sistem Otomasi</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Mengembangkan aplikasi web, dan integrasi alur kerja digital bisnis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK UNGGULAN -->
+    <section id="proyek" class="py-20 px-5">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div>
+          <p class="text-amber-400 text-xs font-bold uppercase tracking-widest mb-2">Karya & Inisiatif</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Proyek Pilihan</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="tilt-card glass-card rounded-2xl p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300">Project Manager</span>
+                <span class="text-xs text-zinc-400">Kuliner & Operasional</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Daily Dessert</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Memimpin tim beranggotakan 7 orang dalam pengembangan produk Gabin Ice Cream serta membangun aplikasi web Dailydessert Count untuk perhitungan HPP, manajemen resep, dan pelacakan kas tim.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Manajemen Tim</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Kalkulator HPP</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Web App</span>
+            </div>
+          </article>
+
+          <article class="tilt-card glass-card rounded-2xl p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300">Founder</span>
+                <span class="text-xs text-zinc-400">Ritel & Digital</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Daily Dessert</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Menginisiasi dan mengelola brand Premiumsuffy yang bergerak di bidang ritel elektronik, layanan digital, pengelolaan katalog produk, dan identitas digital (`premiumsuffy.my.id`).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Brand Building</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Ritel Elektronik</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">E-Commerce</span>
+            </div>
+          </article>
+
+          <article class="tilt-card glass-card rounded-2xl p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300">Digital Marketing</span>
+                <span class="text-xs text-zinc-400">Branding & Konten</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Digital Marketing & Creative Branding</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Perancangan identitas visual, poster promosi, logo usaha, serta pengelolaan kampanye konten Instagram dan TikTok untuk meningkatkan jangkauan dan konversi penjualan.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Social Media Strategy</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Visual Branding</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Campaign</span>
+            </div>
+          </article>
+
+          <article class="tilt-card glass-card rounded-2xl p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300">Organisasi & Kepemimpinan</span>
+                <span class="text-xs text-zinc-400">Universitas Gunadarma</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">BEM FE Gunadarma & Relawan Pajak</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Aktif dalam kepengurusan BEM Fakultas Ekonomi Universitas Gunadarma, forum kebijakan publik, serta terpilih dalam program Relawan Pajak Tax Center Universitas Gunadarma.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Leadership</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Public Speaking</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Manajemen Event</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI TUMPUKAN 5 FOTO -->
+    <section id="galeri" class="py-20 px-5">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-amber-400 text-xs font-bold uppercase tracking-widest mb-2">Album Dokumentasi</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Galeri Proyek & Aktivitas</h2>
+            <p class="text-sm text-zinc-400 mt-2">Klik pada kartu mana saja untuk melihat seluruh 5 foto di dalam tumpukan.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="gallery-filters">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-zinc-950 transition">Semua</button>
+            <button type="button" data-filter="bisnis" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-zinc-300 hover:text-white transition">Bisnis</button>
+            <button type="button" data-filter="marketing" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-zinc-300 hover:text-white transition">Digital Marketing</button>
+            <button type="button" data-filter="organisasi" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-zinc-300 hover:text-white transition">Organisasi & Event</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- RECAP SEMUA KEGIATAN (KHUSUS FOTO SAJA) -->
+    <section id="recap" class="py-20 px-5">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div>
+          <p class="text-amber-400 text-xs font-bold uppercase tracking-widest mb-2">Momen & Dokumentasi</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Recap Semua Kegiatan</h2>
+        </div>
+
+        <div id="recap-grid" class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="py-20 px-5">
+      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-12 text-center space-y-8">
+        <div class="space-y-3">
+          <p class="text-amber-400 text-xs font-bold uppercase tracking-widest">Terhubung</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Mari Berkolaborasi</h2>
+          <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+            Terbuka untuk peluang kerja sama proyek, manajemen merek, pemasaran digital, maupun diskusi bisnis.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-left">
+          <div class="rounded-2xl bg-zinc-900/80 border border-white/10 p-5 space-y-2">
+            <span class="text-xs font-semibold text-amber-400">Email</span>
+            <p class="text-sm font-bold text-white break-all">maulysf205@gmail.com</p>
+            <div class="flex items-center gap-3 pt-1">
+              <a href="mailto:maulysf205@gmail.com" class="text-xs text-zinc-300 hover:text-amber-400 underline">Kirim Email</a>
+              <button type="button" onclick="copyEmail()" id="copy-email-btn" class="text-xs text-zinc-400 hover:text-white">Salin</button>
+            </div>
+          </div>
+
+          <a href="https://instagram.com/xsuffy_" target="_blank" rel="noopener noreferrer"
+             class="rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 space-y-2 transition block">
+            <span class="text-xs font-semibold text-amber-400">Instagram</span>
+            <p class="text-sm font-bold text-white">@xsuffy_</p>
+            <p class="text-xs text-zinc-400 pt-1">Kunjungi Profil &rarr;</p>
+          </a>
+
+          <a href="https://www.linkedin.com/search/results/all/?keywords=Maulana%20Yusuf" target="_blank" rel="noopener noreferrer"
+             class="rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 space-y-2 transition block">
+            <span class="text-xs font-semibold text-amber-400">LinkedIn</span>
+            <p class="text-sm font-bold text-white">Maulana Yusuf</p>
+            <p class="text-xs text-zinc-400 pt-1">Lihat Koneksi &rarr;</p>
+          </a>
+        </div>
+
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <a href="./cv-maulana-yusuf.pdf" download="CV-Maulana-Yusuf.pdf"
+             class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+            Download CV (PDF)
+          </a>
+          <button type="button" onclick="openCvModal()"
+             class="px-6 py-3.5 rounded-xl border border-white/15 hover:bg-white/5 text-white font-semibold text-sm transition">
+            Buka Pratinjau CV
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 py-8 px-5 text-center text-xs text-zinc-500">
+    &copy; 2026 Maulana Yusuf. Seluruh hak cipta dilindungi.
+  </footer>
+
+  <!-- LIGHTBOX CAROUSEL (5 FOTO PER STACK & RECAP) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md items-center justify-center p-4">
+    <div class="max-w-4xl w-full space-y-4">
+      <div class="flex items-center justify-between text-white">
+        <div>
+          <h3 id="lb-title" class="font-bold text-lg">Judul Album</h3>
+          <p id="lb-counter" class="text-xs text-amber-400">Foto 1 dari 5</p>
+        </div>
+        <button type="button" onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-semibold">Tutup &times;</button>
+      </div>
+
+      <div class="relative aspect-[16/10] bg-zinc-900 rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center">
+        <img id="lb-img" src="" alt="Dokumentasi" class="max-h-full max-w-full object-contain" />
+        <button type="button" id="lb-prev" onclick="changeSlide(-1)"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-amber-500 hover:text-zinc-950 text-white font-bold transition">&#10094;</button>
+        <button type="button" id="lb-next" onclick="changeSlide(1)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-amber-500 hover:text-zinc-950 text-white font-bold transition">&#10095;</button>
+      </div>
+
+      <div id="lb-thumbs" class="flex justify-center gap-2.5 overflow-x-auto py-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU CV -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-zinc-900 max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="bg-zinc-900 text-white px-6 py-4 flex items-center justify-between">
+        <span class="font-bold text-sm">Pratinjau Curriculum Vitae — Maulana Yusuf</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-zinc-950 text-xs font-bold hover:bg-amber-400">
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" onclick="closeCvModal()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-printable" class="p-8 space-y-6 text-sm leading-relaxed">
+        <div class="border-b border-zinc-200 pb-4">
+          <h2 class="text-2xl font-bold text-zinc-950">MAULANA YUSUF</h2>
+          <p class="text-amber-700 font-semibold mt-1">
+            Mahasiswa S1 Universitas Gunadarma | Project Manager | Digital Marketing | Founder Daily Dessert
+          </p>
+          <p class="text-xs text-zinc-600 mt-2">
+            Email: maulysf205@gmail.com &bull; Instagram: @xsuffy_ &bull; LinkedIn: Maulana Yusuf
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Ringkasan Profesional</h3>
+          <p class="text-zinc-700">
+            Mahasiswa S1 Manajemen Universitas Gunadarma dengan pengalaman memimpin proyek bisnis kolaboratif, membangun unit ritel elektronik dan produk digital Premiumsuffy, serta mengelola strategi pemasaran digital dan branding kreatif.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Pengalaman Proyek & Usaha</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Project Manager — Daily Dessert</span>
+                <span class="text-xs font-normal text-zinc-500">2026</span>
+              </div>
+              <p class="text-zinc-700 text-xs mt-0.5">Memimpin 7 anggota tim lintas divisi (Keuangan, Marketing, Produksi, Logistik) serta merancang sistem kalkulator HPP dan pelacakan kas digital.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>Founder — Daily Dessert</span>
+                <span class="text-xs font-normal text-zinc-500">2025 – Sekarang</span>
+              </div>
+              <p class="text-zinc-700 text-xs mt-0.5">Mengelola operasional ritel elektronik, pemasaran digital, dan layanan produk digital.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-zinc-900">
+                <span>BEM Fakultas Ekonomi & Relawan Pajak — Universitas Gunadarma</span>
+                <span class="text-xs font-normal text-zinc-500">2026 – 2027</span>
+              </div>
+              <p class="text-zinc-700 text-xs mt-0.5">Aktif dalam organisasi kemahasiswaan, koordinasi kegiatan, dan program edukasi perpajakan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-500 mb-2">Pendidikan & Keahlian</h3>
+          <p class="text-zinc-800 font-semibold">S1 Manajemen — Universitas Gunadarma</p>
+          <p class="text-xs text-zinc-600 mt-1">Project Management, Digital Marketing, Brand Strategy, Pemodelan Keuangan & HPP, Pengembangan Web Dasar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PENGATURAN LINK GAMBAR (TEMPEL DIRECT LINK GAMBAR DARI IMGBB / POSTIMAGES / GITHUB / CLOUDINARY)
+    // =========================================================================
+    const IMAGE_LINKS = {
+      // 1. Link Foto Profil Utama (tempel direct link berakhiran .jpg / .png / .webp)
+      profil: "https://files.catbox.moe/0041ff.jpg",
+
+      // 2. Link Galeri Tumpukan 5 Foto per Album (6 Album x 5 Link)
+      galeri: [
+        {
+          title: "Daily Dessert — Produk",
+          category: "bisnis",
+          tag: "Bisnis",
+          photos: [
+            "https://files.catbox.moe/i9ai0n.jpg",
+            "https://files.catbox.moe/kuza92.jpg",
+            "https://files.catbox.moe/jgifwp.jpg",
+            "https://files.catbox.moe/0dcg5p.jpg",
+            "https://files.catbox.moe/acamvv.jpg"
+          ]
+        },
+        {
+          title: "Dailydessert — Sistem & Tim",
+          category: "bisnis",
+          tag: "Bisnis",
+          photos: [
+            "https://files.catbox.moe/i9ai0n.jpg",
+            "https://files.catbox.moe/ub70vn.jpg",
+            "https://files.catbox.moe/vtd6lx.jpg",
+            "https://files.catbox.moe/9wgffx.jpg",
+            "https://files.catbox.moe/kuza92.jpg"
+          ]
+        },
+        {
+          title: "Premiumsuffy — Ritel & Produk Digital",
+          category: "bisnis",
+          tag: "Bisnis",
+          photos: [
+            "https://files.catbox.moe/py27ng.jpg",
+            "https://files.catbox.moe/p6ts2h.jpg",
+            "https://files.catbox.moe/2xljwt.jpg",
+            "https://files.catbox.moe/py27ng.jpg",
+            "https://files.catbox.moe/2xljwt.jpg"
+          ]
+        },
+        {
+          title: "Gensmart",
+          category: "Organisasi",
+          tag: "Organisasi",
+          photos: [
+            "https://files.catbox.moe/73fcwt.jpg",
+            "https://files.catbox.moe/yhlggd.jpg",
+            "https://files.catbox.moe/7rtuv8.jpg",
+            "https://files.catbox.moe/kbqks2.jpg",
+            "https://files.catbox.moe/t5i2dy.jpg"
+          ]
+        },
+        {
+          title: "Duta Parlemen",
+          category: "Duta",
+          tag: "Duta Parlemen",
+          photos: [
+            "https://files.catbox.moe/ikj5ui.jpg",
+            "https://files.catbox.moe/r37bfq.jpg",
+            "https://files.catbox.moe/b89z3y.jpg",
+            "https://files.catbox.moe/nx0rle.jpg",
+            "https://files.catbox.moe/100qky.jpg"
+          ]
+        },
+        {
+          title: "Creshome",
+          category: "organisasi",
+          tag: "Organisasi & Event",
+          photos: [
+            "https://files.catbox.moe/fuenuo.jpg",
+            "https://files.catbox.moe/mixf29.jpg",
+            "https://files.catbox.moe/9vv4pu.jpg",
+            "https://files.catbox.moe/5m737i.jpg",
+            "https://files.catbox.moe/r7u383.jpg"
+          ]
+        }
+      ],
+
+      // 3. Link Foto Recap Semua Kegiatan (12 Link Foto Murni)
+      recap: [
+        "https://files.catbox.moe/fuenuo.jpg",
+        "https://files.catbox.moe/mixf29.jpg",
+        "https://files.catbox.moe/9vv4pu.jpg",
+        "https://files.catbox.moe/5m737i.jpg",
+        "https://files.catbox.moe/ikj5ui.jpg",
+        "https://files.catbox.moe/r37bfq.jpg",
+        "https://files.catbox.moe/b89z3y.jpg",
+        "https://files.catbox.moe/73fcwt.jpg",
+        "https://files.catbox.moe/yhlggd.jpg",
+        "https://files.catbox.moe/7rtuv8.jpg",
+        "https://files.catbox.moe/kbqks2.jpg",
+        "https://files.catbox.moe/t5i2dy.jpg"
+      ]
+    };
+    // =========================================================================
+
+    function makePlaceholder(label) {
+      const shortText = label.includes("GANTI-") ? label.split("/").pop() : "Tempel Direct Link Gambar";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+        <rect width="600" height="420" fill="#18181b"/>
+        <rect x="20" y="20" width="560" height="380" rx="16" fill="none" stroke="#3f3f46" stroke-dasharray="8 8"/>
+        <text x="300" y="202" fill="#f59e0b" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Slot Web Link Gambar</text>
+        <text x="300" y="230" fill="#a1a1aa" font-family="monospace" font-size="12" text-anchor="middle">${shortText}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function applySmartImage(imgEl, url, fallbackLabel) {
+      if (!url || url.includes("GANTI-")) {
+        imgEl.src = makePlaceholder(fallbackLabel || url || "Slot Link Gambar");
+        return;
+      }
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = makePlaceholder(fallbackLabel || url);
+      };
+      imgEl.src = url;
+    }
+
+    // Render Foto Profil dari Link
+    const profileImg = document.getElementById("profile-img");
+    applySmartImage(profileImg, IMAGE_LINKS.profil, "IMAGE_LINKS.profil");
+
+    function renderGallery(filter = "all") {
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = "";
+      IMAGE_LINKS.galeri.forEach((album) => {
+        if (filter !== "all" && album.category !== filter) return;
+        const card = document.createElement("div");
+        card.className = "cursor-pointer group";
+        card.onclick = () => openLightbox(album.title, album.photos, 0);
+        card.innerHTML = `
+          <div class="photo-stack">
+            <div class="stack-layer-2"></div>
+            <div class="stack-layer-1"></div>
+            <div class="stack-front glass-card">
+              <div class="relative aspect-[4/3] bg-zinc-900 overflow-hidden">
+                <img alt="${album.title}"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/85 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                  ${album.photos.length} Foto
+                </span>
+              </div>
+              <div class="p-4 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">${album.tag}</span>
+                  <h3 class="text-sm font-bold text-white mt-0.5">${album.title}</h3>
+                </div>
+                <span class="text-xs text-zinc-400 group-hover:text-amber-400 transition">Buka &rarr;</span>
+              </div>
+            </div>
+          </div>
+        `;
+        const imgEl = card.querySelector("img");
+        applySmartImage(imgEl, album.photos[0], album.photos[0]);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderRecap() {
+      const container = document.getElementById("recap-grid");
+      container.innerHTML = "";
+      IMAGE_LINKS.recap.forEach((src, index) => {
+        const item = document.createElement("div");
+        item.className = "break-inside-avoid rounded-2xl overflow-hidden border border-white/10 bg-zinc-900/80 cursor-pointer group";
+        item.onclick = () => openLightbox("Recap Semua Kegiatan", IMAGE_LINKS.recap, index);
+        item.innerHTML = `
+          <img alt="Recap Kegiatan ${index + 1}"
+               class="w-full h-auto object-cover group-hover:scale-105 transition duration-500" />
+        `;
+        const imgEl = item.querySelector("img");
+        applySmartImage(imgEl, src, src);
+        container.appendChild(item);
+      });
+    }
+
+    // Filter Galeri
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-amber-500", "text-zinc-950");
+          b.classList.add("glass-card", "text-zinc-300");
+        });
+        btn.classList.add("bg-amber-500", "text-zinc-950");
+        btn.classList.remove("glass-card", "text-zinc-300");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    // Lightbox Carousel
+    let currentPhotos = [];
+    let currentIndex = 0;
+
+    function openLightbox(title, photos, startIndex = 0) {
+      currentPhotos = photos;
+      currentIndex = startIndex;
+      document.getElementById("lb-title").textContent = title;
+      updateLightboxUI();
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + currentPhotos.length) % currentPhotos.length;
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      const src = currentPhotos[currentIndex];
+      const img = document.getElementById("lb-img");
+      applySmartImage(img, src, src);
+      document.getElementById("lb-counter").textContent = `Foto ${currentIndex + 1} dari ${currentPhotos.length}`;
+
+      const thumbs = document.getElementById("lb-thumbs");
+      thumbs.innerHTML = "";
+      currentPhotos.forEach((p, idx) => {
+        const t = document.createElement("img");
+        applySmartImage(t, p, p);
+        t.className = `w-16 h-12 object-cover rounded-lg cursor-pointer border-2 transition ${
+          idx === currentIndex ? "border-amber-400 scale-105" : "border-transparent opacity-60 hover:opacity-100"
+        }`;
+        t.onclick = () => {
+          currentIndex = idx;
+          updateLightboxUI();
+        };
+        thumbs.appendChild(t);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const lbOpen = !document.getElementById("lightbox-modal").classList.contains("hidden");
+      if (!lbOpen) return;
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Modal CV & Salin Email
+    function openCvModal() {
+      const m = document.getElementById("cv-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+    function closeCvModal() {
+      const m = document.getElementById("cv-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+    function copyEmail() {
+      navigator.clipboard.writeText("maulysf205@gmail.com");
+      const btn = document.getElementById("copy-email-btn");
+      btn.textContent = "Tersalin!";
+      setTimeout(() => (btn.textContent = "Salin"), 2000);
+    }
+
+    // Efek 3D Tilt pada Kartu
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
+      });
+    });
+
+    // Latar Belakang 3D Three.js
+    function initThreeBackground() {
+      if (typeof THREE === "undefined") return;
+      const canvas = document.getElementById("bg-canvas");
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 18;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const geo = new THREE.IcosahedronGeometry(5.5, 1);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.16
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(5, 0, -2);
+      scene.add(mesh);
+
+      const particlesGeo = new THREE.BufferGeometry();
+      const count = 450;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 45;
+      }
+      particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const particlesMat = new THREE.PointsMaterial({
+        color: 0xfbbf24,
+        size: 0.08,
+        transparent: true,
+        opacity: 0.5
+      });
+      const particles = new THREE.Points(particlesGeo, particlesMat);
+      scene.add(particles);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener("mousemove", (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        mesh.rotation.x += 0.002;
+        mesh.rotation.y += 0.003;
+        particles.rotation.y -= 0.0008;
+        scene.rotation.y += (mouseX - scene.rotation.y) * 0.05;
+        scene.rotation.x += (mouseY - scene.rotation.x) * 0.05;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    renderGallery("all");
+    renderRecap();
+    initThreeBackground();
+  </script>
+</body>
+</html>
