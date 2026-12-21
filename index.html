@@ -6,10 +6,10 @@
   <title>Maulana Yusuf — Portofolio</title>
   <meta name="description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Manajemen Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder Premiumsuffy." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Editorial Tegas -->
+  <!-- Font Editorial Tegas + Serif Italic ala Video Referensi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -19,14 +19,15 @@
 
   <style>
     :root {
-      --bg-main: #fafaf9;
-      --grid-line: rgba(17, 17, 17, 0.045);
+      --bg-main: #fafafa;
+      --grid-line: rgba(15, 23, 42, 0.045);
       --bg-alt: #ffffff;
-      --bg-dark-band: #14171f;
-      --text-main: #111111;
+      --bg-dark-band: #0a0c12;
+      --text-main: #09090b;
       --text-muted: #52525b;
-      --border-line: rgba(17, 17, 17, 0.12);
-      --accent: #1e40af;
+      --border-line: rgba(9, 9, 11, 0.11);
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
       --chip-bg: #f4f4f5;
       --nav-bg: rgba(255, 255, 255, 0.9);
       --card-lanyard-bg: #ffffff;
@@ -35,26 +36,26 @@
     }
 
     html.dark-theme {
-      --bg-main: #0f1014;
-      --grid-line: rgba(255, 255, 255, 0.05);
-      --bg-alt: #16181f;
-      --bg-dark-band: #1c1f28;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --border-line: rgba(255, 255, 255, 0.12);
+      --bg-main: #090a0f;
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --bg-alt: #11131b;
+      --bg-dark-band: #0d1018;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-line: rgba(255, 255, 255, 0.11);
       --accent: #3b82f6;
-      --chip-bg: rgba(255, 255, 255, 0.08);
-      --nav-bg: rgba(15, 16, 20, 0.9);
-      --card-lanyard-bg: #181a22;
-      --stack-1: #232631;
-      --stack-2: #1c1f28;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --nav-bg: rgba(9, 10, 15, 0.88);
+      --card-lanyard-bg: #12151f;
+      --stack-1: #1a1e2b;
+      --stack-2: #141722;
     }
 
     * { box-sizing: border-box; }
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
-    /* Background Grid Bersih tanpa 3D agar ringan & smooth */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-main);
@@ -73,6 +74,11 @@
       letter-spacing: -0.02em;
       text-transform: uppercase;
     }
+    .font-serif-italic {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
 
     #cursor-canvas {
       position: fixed;
@@ -84,13 +90,17 @@
     }
 
     /* =========================================================================
-       OPENING LOADER: "Welcome to my portofolio / Maulana Yusuf"
+       OPENING LOADER MODERN (PUTIH / HITAM / BIRU)
        ========================================================================= */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background-color: #111318;
+      background-color: #090a0f;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -100,52 +110,69 @@
       text-align: center;
       overflow: hidden;
     }
+    .loader-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, rgba(9,10,15,0) 70%);
+      pointer-events: none;
+    }
     .loader-line-mask {
       overflow: hidden;
       display: inline-block;
     }
     #loader-welcome {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(0.95rem, 2.8vw, 1.35rem);
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      transform: translateY(105%);
+      color: rgba(255, 255, 255, 0.65);
+      transform: translateY(115%);
       opacity: 0;
     }
     #loader-fullname {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.8rem, 9vw, 5.5rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      font-size: clamp(2.8rem, 9.5vw, 5.8rem);
       line-height: 1.02;
-      margin-top: 6px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
       justify-content: center;
-      gap: 0.25em;
+      gap: 0.22em;
     }
     .loader-word {
       display: inline-block;
       transform: translateY(115%);
       opacity: 0;
     }
+    .loader-progress-wrap {
+      width: min(260px, 68vw);
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     #loader-bar {
-      width: min(220px, 60vw);
+      width: 100%;
       height: 2px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 9999px;
       overflow: hidden;
-      margin-top: 22px;
     }
     #loader-bar-fill {
       width: 100%;
       height: 100%;
-      background: #facc15;
+      background: linear-gradient(90deg, #ffffff 0%, #3b82f6 100%);
       transform: scaleX(0);
       transform-origin: left center;
+    }
+    #loader-percent {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: #60a5fa;
+      text-align: right;
     }
 
     .editorial-border { border-color: var(--border-line); }
@@ -155,12 +182,12 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     }
     .editorial-card:hover {
-      border-color: var(--text-main);
+      border-color: var(--accent);
       transform: translateY(-4px);
     }
     .about-band {
       background-color: var(--bg-dark-band);
-      color: #f4f4f5;
+      color: #f8fafc;
     }
     .chip-editorial {
       background-color: var(--chip-bg);
@@ -177,6 +204,21 @@
     .word-inner {
       display: inline-block;
       will-change: transform, opacity;
+    }
+
+    /* Typewriter Cursor */
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: var(--accent);
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: blinkCursor 0.8s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     /* Lanyard ID Card Interaktif */
@@ -224,6 +266,67 @@
       position: relative; z-index: 3; border-radius: 12px; overflow: hidden;
     }
 
+    /* =========================================================================
+       INFINITE MARQUEE BERJALAN UNTUK ACTIVITY RECAP (2 BARIS BERLAWANAN ARAH)
+       ========================================================================= */
+    .marquee-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      will-change: transform;
+    }
+    .marquee-left {
+      animation: scrollLeft 34s linear infinite;
+    }
+    .marquee-right {
+      animation: scrollRight 38s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-wrapper:active .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .marquee-item {
+      width: 240px;
+      height: 170px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-alt);
+      cursor: pointer;
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .marquee-item {
+        width: 300px;
+        height: 205px;
+      }
+    }
+    .marquee-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .marquee-item:hover img {
+      transform: scale(1.06);
+    }
+
     main, footer { position: relative; z-index: 10; }
 
     @media print {
@@ -237,17 +340,30 @@
 </head>
 <body class="antialiased">
 
-  <!-- OPENING LOADER -->
+  <!-- OPENING LOADER (PUTIH / HITAM / BIRU) -->
   <div id="preloader">
-    <div class="loader-line-mask">
-      <p id="loader-welcome">Welcome to my portofolio</p>
-    </div>
-    <h1 id="loader-fullname">
-      <span class="loader-line-mask"><span class="loader-word">Maulana</span></span>
-      <span class="loader-line-mask"><span class="loader-word" style="color:#facc15;">Yusuf</span></span>
-    </h1>
-    <div id="loader-bar">
-      <div id="loader-bar-fill"></div>
+    <div class="loader-glow"></div>
+    <div class="relative z-10 flex flex-col items-center">
+      <div class="loader-line-mask">
+        <p id="loader-welcome">Welcome to my portofolio</p>
+      </div>
+      <h1 id="loader-fullname">
+        <span class="loader-line-mask">
+          <span class="loader-word font-editorial font-bold tracking-tight text-white">MAULANA</span>
+        </span>
+        <span class="loader-line-mask">
+          <span class="loader-word font-serif-italic" style="color: #3b82f6;">Yusuf</span>
+        </span>
+      </h1>
+      <div class="loader-progress-wrap">
+        <div id="loader-bar">
+          <div id="loader-bar-fill"></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+          <span>Loading Portfolio</span>
+          <span id="loader-percent">0%</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -256,10 +372,10 @@
 
   <!-- Navbar Editorial Floating Pill -->
   <header class="fixed top-4 inset-x-0 z-40 px-4">
-    <div class="max-w-5xl mx-auto h-14 px-4 sm:px-6 rounded-full border editorial-border backdrop-blur-md flex items-center justify-between"
+    <div class="max-w-5xl mx-auto h-14 px-4 sm:px-6 rounded-full border editorial-border backdrop-blur-md flex items-center justify-between shadow-sm"
          style="background-color: var(--nav-bg);">
       <a href="#beranda" class="nav-scroll font-editorial font-bold text-lg tracking-wide flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-current"></span>
+        <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
         <span>MAULANA YUSUF</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
@@ -295,46 +411,39 @@
     <section id="beranda" class="min-h-screen pt-28 pb-16 px-5 flex items-center border-b editorial-border">
       <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <p class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--text-muted);">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border editorial-border text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--text-muted); background: var(--bg-alt);">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
             Portofolio Resmi &bull; 2026
-          </p>
-
-          <h1 class="font-editorial font-bold text-6xl sm:text-7xl lg:text-[84px] leading-[0.94] reveal-words">
-            MAULANA YUSUF
-          </h1>
-
-          <div class="space-y-2.5 pt-2 text-xs sm:text-sm font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
-            <p class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-              Mahasiswa S1 Manajemen — Universitas Gunadarma
-            </p>
-            <p class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-              Project Manager &bull; Digital Marketing
-            </p>
-            <p class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-              Founder Premiumsuffy
-            </p>
           </div>
 
-          <p class="text-sm sm:text-base max-w-xl leading-relaxed pt-1" style="color: var(--text-muted);">
-            Berfokus pada manajemen proyek bisnis kolaboratif, strategi pemasaran digital, pengembangan merek kreatif, serta pengelolaan produk digital dan ritel elektronik.
+          <h1 class="font-editorial font-bold text-6xl sm:text-7xl lg:text-[86px] leading-[0.93] reveal-words">
+            MAULANA <span class="font-serif-italic lowercase tracking-normal font-normal" style="color: var(--accent);">Yusuf</span>
+          </h1>
+
+          <div class="text-lg sm:text-2xl font-bold flex items-center gap-2 min-h-[34px]">
+            <span class="text-sm sm:text-base font-medium" style="color: var(--text-muted);">Fokus sebagai</span>
+            <span id="typewriter-role" style="color: var(--accent);">Project Manager</span><span class="type-cursor"></span>
+          </div>
+
+          <p class="text-sm sm:text-base max-w-xl leading-relaxed" style="color: var(--text-muted);">
+            Mahasiswa S1 Manajemen Universitas Gunadarma yang berfokus pada manajemen proyek bisnis kolaboratif, strategi pemasaran digital, pengembangan merek kreatif, serta pengelolaan produk digital dan ritel elektronik.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-3">
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <a href="./cv-maulana-yusuf.pdf" target="_blank" rel="noopener"
                class="px-6 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider transition"
                style="background-color: var(--text-main); color: var(--bg-main);">
               Download CV (PDF)
             </a>
             <button type="button" onclick="openCvModal()"
-               class="px-6 py-3.5 rounded-full border editorial-border font-bold text-xs uppercase tracking-wider hover:opacity-75 transition">
+               class="px-6 py-3.5 rounded-full border editorial-border font-bold text-xs uppercase tracking-wider hover:opacity-75 transition"
+               style="background-color: var(--bg-alt);">
               Pratinjau CV
             </button>
-            <a href="#galeri"
-               class="nav-scroll px-5 py-3.5 font-bold text-xs uppercase tracking-wider underline underline-offset-4 hover:opacity-70 transition">
-              Lihat Dokumentasi
+            <a href="#recap"
+               class="nav-scroll px-5 py-3.5 font-bold text-xs uppercase tracking-wider underline underline-offset-4 hover:opacity-70 transition"
+               style="color: var(--accent);">
+              Lihat Recap &rarr;
             </a>
           </div>
         </div>
@@ -343,12 +452,12 @@
         <div class="lg:col-span-5 flex flex-col items-center justify-center">
           <div id="idcard-stage">
             <svg id="lanyard-svg" viewBox="0 0 340 515">
-              <path id="strap-left" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="#18181b" stroke-width="14" stroke-linecap="round" />
-              <path id="strap-right" d="M 208 -12 Q 190 48 170 104" fill="none" stroke="#27272a" stroke-width="14" stroke-linecap="round" />
-              <path id="strap-stitch" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85" />
+              <path id="strap-left" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="#09090b" stroke-width="14" stroke-linecap="round" />
+              <path id="strap-right" d="M 208 -12 Q 190 48 170 104" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+              <path id="strap-stitch" d="M 132 -12 Q 150 48 170 104" fill="none" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.9" />
               <g id="lanyard-clip" transform="translate(170, 104)">
                 <circle cx="0" cy="-4" r="7" fill="none" stroke="#52525b" stroke-width="3" />
-                <rect x="-7" y="1" width="14" height="13" rx="2" fill="#27272a" />
+                <rect x="-7" y="1" width="14" height="13" rx="2" fill="#0f172a" />
               </g>
             </svg>
 
@@ -408,12 +517,14 @@
       </div>
     </section>
 
-    <!-- ABOUT / TENTANG BAND GELAP KONTRAS -->
+    <!-- ABOUT / TENTANG BAND HITAM KONTRAS -->
     <section id="tentang" class="about-band py-24 px-5">
       <div class="max-w-6xl mx-auto space-y-14">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5">
-            <h2 class="font-editorial font-bold text-5xl sm:text-6xl text-white reveal-words">ABOUT</h2>
+            <h2 class="font-editorial font-bold text-5xl sm:text-6xl text-white reveal-words">
+              ABOUT <span class="font-serif-italic lowercase font-normal text-blue-400">me</span>
+            </h2>
           </div>
           <div class="lg:col-span-7 space-y-4">
             <p class="text-lg sm:text-xl font-medium text-zinc-100 leading-relaxed">
@@ -425,23 +536,23 @@
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15 rounded-xl overflow-hidden">
-          <div class="bg-[#14171f] p-6 space-y-2 card-reveal">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-xl overflow-hidden">
+          <div class="bg-[#0a0c12] p-6 space-y-2 card-reveal">
             <span class="text-xs font-mono text-blue-400">01</span>
             <h3 class="font-bold text-white text-base">Project Management</h3>
             <p class="text-xs text-zinc-400 leading-relaxed">Koordinasi tim lintas divisi (Keuangan, Marketing, Produksi, dan Logistik) dengan target terukur.</p>
           </div>
-          <div class="bg-[#14171f] p-6 space-y-2 card-reveal">
+          <div class="bg-[#0a0c12] p-6 space-y-2 card-reveal">
             <span class="text-xs font-mono text-blue-400">02</span>
             <h3 class="font-bold text-white text-base">Digital Marketing</h3>
             <p class="text-xs text-zinc-400 leading-relaxed">Strategi media sosial, identitas merek, desain promosi visual, dan pertumbuhan audiens.</p>
           </div>
-          <div class="bg-[#14171f] p-6 space-y-2 card-reveal">
+          <div class="bg-[#0a0c12] p-6 space-y-2 card-reveal">
             <span class="text-xs font-mono text-blue-400">03</span>
             <h3 class="font-bold text-white text-base">Founder Premiumsuffy</h3>
             <p class="text-xs text-zinc-400 leading-relaxed">Pengelolaan unit usaha ritel elektronik serta layanan dan katalog produk digital.</p>
           </div>
-          <div class="bg-[#14171f] p-6 space-y-2 card-reveal">
+          <div class="bg-[#0a0c12] p-6 space-y-2 card-reveal">
             <span class="text-xs font-mono text-blue-400">04</span>
             <h3 class="font-bold text-white text-base">Web &amp; Otomasi</h3>
             <p class="text-xs text-zinc-400 leading-relaxed">Pengembangan aplikasi web operasional dan integrasi alur kerja digital bisnis.</p>
@@ -454,7 +565,9 @@
     <section id="proyek" class="py-24 px-5 border-b editorial-border">
       <div class="max-w-6xl mx-auto space-y-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">PROJECTS</h2>
+          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">
+            SELECTED <span class="font-serif-italic lowercase font-normal" style="color: var(--accent);">projects</span>
+          </h2>
           <p class="text-xs font-semibold uppercase tracking-widest" style="color: var(--text-muted);">Karya &amp; Inisiatif Pilihan</p>
         </div>
 
@@ -539,7 +652,9 @@
       <div class="max-w-6xl mx-auto space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">GALLERY</h2>
+            <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">
+              GALLERY <span class="font-serif-italic lowercase font-normal" style="color: var(--accent);">album</span>
+            </h2>
             <p class="text-sm mt-2" style="color: var(--text-muted);">Klik kartu untuk membuka seluruh 5 foto di dalam album.</p>
           </div>
           <div class="flex flex-wrap gap-2" id="gallery-filters">
@@ -552,13 +667,27 @@
       </div>
     </section>
 
-    <!-- RECAP KEGIATAN (FOTO SAJA) -->
-    <section id="recap" class="py-24 px-5 border-b editorial-border">
-      <div class="max-w-6xl mx-auto space-y-10">
+    <!-- RECAP KEGIATAN (ANIMASI BERJALAN / INFINITE MARQUEE 2 BARIS) -->
+    <section id="recap" class="py-24 border-b editorial-border overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">ACTIVITY RECAP</h2>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] mb-1.5" style="color: var(--accent);">Dokumentasi Berjalan</p>
+          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">
+            ACTIVITY <span class="font-serif-italic lowercase font-normal" style="color: var(--accent);">recap</span>
+          </h2>
         </div>
-        <div id="recap-grid" class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4"></div>
+        <p class="text-xs font-medium" style="color: var(--text-muted);">Arahkan kursor / tahan untuk jeda &bull; Klik foto untuk perbesar</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Baris 1: Berjalan ke Kiri -->
+        <div class="marquee-wrapper">
+          <div id="recap-track-1" class="marquee-track marquee-left"></div>
+        </div>
+        <!-- Baris 2: Berjalan ke Kanan -->
+        <div class="marquee-wrapper">
+          <div id="recap-track-2" class="marquee-track marquee-right"></div>
+        </div>
       </div>
     </section>
 
@@ -567,7 +696,9 @@
       <div class="max-w-5xl mx-auto editorial-card rounded-2xl p-8 sm:p-14 text-center space-y-8 card-reveal">
         <div class="space-y-3">
           <p class="text-xs font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Terhubung</p>
-          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">MARI BERKOLABORASI</h2>
+          <h2 class="font-editorial font-bold text-5xl sm:text-6xl reveal-words">
+            LET'S <span class="font-serif-italic lowercase font-normal" style="color: var(--accent);">collaborate</span>
+          </h2>
           <p class="text-sm sm:text-base max-w-xl mx-auto" style="color: var(--text-muted);">
             Terbuka untuk peluang kerja sama proyek, manajemen merek, pemasaran digital, maupun diskusi bisnis.
           </p>
@@ -584,14 +715,14 @@
           </div>
 
           <a href="https://instagram.com/xsuffy_" target="_blank" rel="noopener noreferrer"
-             class="rounded-xl border editorial-border p-5 space-y-2 hover:border-current transition block">
+             class="rounded-xl border editorial-border p-5 space-y-2 hover:border-blue-500 transition block">
             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Instagram</span>
             <p class="text-sm font-bold">@xsuffy_</p>
             <p class="text-xs pt-1" style="color: var(--text-muted);">Kunjungi Profil &rarr;</p>
           </a>
 
           <a href="https://www.linkedin.com/search/results/all/?keywords=Maulana%20Yusuf" target="_blank" rel="noopener noreferrer"
-             class="rounded-xl border editorial-border p-5 space-y-2 hover:border-current transition block">
+             class="rounded-xl border editorial-border p-5 space-y-2 hover:border-blue-500 transition block">
             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">LinkedIn</span>
             <p class="text-sm font-bold">Maulana Yusuf</p>
             <p class="text-xs pt-1" style="color: var(--text-muted);">Lihat Koneksi &rarr;</p>
@@ -621,7 +752,7 @@
   <div id="lightbox-modal" class="fixed inset-0 z-[9990] hidden bg-black/95 backdrop-blur-md items-center justify-center p-4">
     <button type="button" onclick="closeLightbox()"
             aria-label="Tutup Galeri"
-            class="fixed top-4 right-4 z-[9999] w-11 h-11 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-2xl flex items-center justify-center shadow-2xl transition">
+            class="fixed top-4 right-4 z-[9999] w-11 h-11 rounded-full bg-white text-black hover:bg-blue-600 hover:text-white font-bold text-2xl flex items-center justify-center shadow-2xl transition">
       &times;
     </button>
 
@@ -633,9 +764,9 @@
       <div class="relative aspect-[16/10] bg-zinc-900 rounded-xl overflow-hidden border border-white/10 flex items-center justify-center">
         <img id="lb-img" src="" alt="Dokumentasi" class="max-h-full max-w-full object-contain" />
         <button type="button" onclick="changeSlide(-1)"
-                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-white hover:text-black text-white font-bold transition">&#10094;</button>
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-blue-600 text-white font-bold transition">&#10094;</button>
         <button type="button" onclick="changeSlide(1)"
-                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-white hover:text-black text-white font-bold transition">&#10095;</button>
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-blue-600 text-white font-bold transition">&#10095;</button>
       </div>
       <div id="lb-thumbs" class="flex justify-center gap-2 overflow-x-auto py-1"></div>
     </div>
@@ -645,7 +776,7 @@
   <div id="cv-modal" class="fixed inset-0 z-[9990] hidden bg-black/85 backdrop-blur-md items-start justify-center p-4 pt-16 overflow-y-auto">
     <button type="button" onclick="closeCvModal()"
             aria-label="Tutup Pratinjau CV"
-            class="fixed top-4 right-4 z-[9999] w-11 h-11 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-2xl flex items-center justify-center shadow-2xl transition">
+            class="fixed top-4 right-4 z-[9999] w-11 h-11 rounded-full bg-white text-black hover:bg-blue-600 hover:text-white font-bold text-2xl flex items-center justify-center shadow-2xl transition">
       &times;
     </button>
 
@@ -739,10 +870,10 @@
 
   <script>
     // =========================================================================
-    // 1. LENIS SMOOTH SCROLL + INTEGRASI GSAP SCROLLTRIGGER + KLIK MENU SCROLL
+    // 1. LENIS SMOOTH SCROLL + INTEGRASI GSAP SCROLLTRIGGER + KLIK MENU
     // =========================================================================
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -756,28 +887,31 @@
       link.addEventListener("click", (e) => {
         e.preventDefault();
         const targetEl = document.querySelector(link.getAttribute("href"));
-        if (targetEl) lenis.scrollTo(targetEl, { offset: -70, duration: 1.05 });
+        if (targetEl) lenis.scrollTo(targetEl, { offset: -72, duration: 1.0 });
       });
     });
 
     // =========================================================================
-    // 2. OPENING LOADER: "Welcome to my portofolio" / "Maulana Yusuf"
+    // 2. OPENING LOADER (PUTIH / HITAM / BIRU + PERSENTASE 0% -> 100%)
     // =========================================================================
     function playOpeningLoader() {
       const preloader = document.getElementById("preloader");
+      const percentEl = document.getElementById("loader-percent");
       if (!preloader) return;
       lenis.stop();
 
+      const counter = { val: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.to(preloader, {
             yPercent: -100,
-            duration: 0.85,
+            duration: 0.8,
             ease: "power4.inOut",
             onComplete: () => {
               preloader.style.display = "none";
               lenis.start();
               initWordReveal();
+              startTypewriter();
             }
           });
         }
@@ -786,35 +920,99 @@
       tl.to("#loader-welcome", {
         y: 0,
         opacity: 1,
-        duration: 0.65,
+        duration: 0.55,
         ease: "power3.out"
       })
       .to(".loader-word", {
         y: 0,
         opacity: 1,
-        duration: 0.75,
+        duration: 0.7,
         stagger: 0.14,
         ease: "power4.out"
-      }, "-=0.3")
+      }, "-=0.25")
       .to("#loader-bar-fill", {
         scaleX: 1,
-        duration: 0.9,
+        duration: 1.05,
         ease: "power2.inOut"
       }, "-=0.35")
-      .to({}, { duration: 0.3 });
+      .to(counter, {
+        val: 100,
+        duration: 1.05,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          if (percentEl) percentEl.textContent = `${Math.round(counter.val)}%`;
+        }
+      }, "<")
+      .to({}, { duration: 0.25 });
     }
 
     window.addEventListener("load", playOpeningLoader);
 
     // =========================================================================
-    // 3. GSAP + SCROLLTRIGGER: JUDUL MUNCUL PER KATA SAAT DI-SCROLL
+    // 3. TYPEWRITER PERAN DI HERO (ALA VIDEO REFERENSI)
+    // =========================================================================
+    function startTypewriter() {
+      const target = document.getElementById("typewriter-role");
+      if (!target) return;
+      const roles = ["Project Manager", "Digital Marketing", "Founder Premiumsuffy"];
+      let rIdx = 0, cIdx = roles[0].length, deleting = false;
+
+      function tick() {
+        const current = roles[rIdx];
+        if (deleting) {
+          cIdx--;
+          target.textContent = current.substring(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            rIdx = (rIdx + 1) % roles.length;
+            setTimeout(tick, 300);
+            return;
+          }
+          setTimeout(tick, 42);
+        } else {
+          cIdx++;
+          target.textContent = current.substring(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1700);
+            return;
+          }
+          setTimeout(tick, 75);
+        }
+      }
+      setTimeout(() => { deleting = true; tick(); }, 1600);
+    }
+
+    // =========================================================================
+    // 4. GSAP + SCROLLTRIGGER: JUDUL MUNCUL PER KATA
     // =========================================================================
     function initWordReveal() {
       document.querySelectorAll(".reveal-words").forEach((heading) => {
-        const words = heading.innerText.trim().split(/\s+/);
-        heading.innerHTML = words
-          .map((w) => `<span class="word-wrap"><span class="word-inner">${w}</span></span>`)
-          .join(" ");
+        if (heading.dataset.revealed) return;
+        heading.dataset.revealed = "true";
+        const children = Array.from(heading.childNodes);
+        heading.innerHTML = "";
+
+        children.forEach((node) => {
+          if (node.nodeType === 3) {
+            const words = node.textContent.trim().split(/\s+/).filter(Boolean);
+            words.forEach((w) => {
+              const wrap = document.createElement("span");
+              wrap.className = "word-wrap mr-[0.22em]";
+              const inner = document.createElement("span");
+              inner.className = "word-inner";
+              inner.textContent = w;
+              wrap.appendChild(inner);
+              heading.appendChild(wrap);
+            });
+          } else if (node.nodeType === 1) {
+            const wrap = document.createElement("span");
+            wrap.className = "word-wrap";
+            node.classList.add("word-inner");
+            wrap.appendChild(node);
+            heading.appendChild(wrap);
+          }
+        });
 
         gsap.fromTo(
           heading.querySelectorAll(".word-inner"),
@@ -829,7 +1027,7 @@
       gsap.utils.toArray(".card-reveal").forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 32, opacity: 0 },
+          { y: 30, opacity: 0 },
           {
             y: 0, opacity: 1, duration: 0.65, ease: "power2.out",
             scrollTrigger: { trigger: card, start: "top 90%", once: true }
@@ -839,7 +1037,7 @@
     }
 
     // =========================================================================
-    // 4. TEMA TERANG (DEFAULT) / GELAP
+    // 5. TEMA TERANG (DEFAULT) / GELAP
     // =========================================================================
     function applyTheme(theme) {
       const htmlEl = document.documentElement;
@@ -852,14 +1050,14 @@
         htmlEl.classList.remove("dark-theme");
         iconSun.classList.add("hidden"); iconMoon.classList.remove("hidden");
       }
-      localStorage.setItem("portfolio-theme-v4", theme);
+      localStorage.setItem("portfolio-theme-v5", theme);
     }
     function toggleTheme() {
       applyTheme(document.documentElement.classList.contains("dark-theme") ? "light" : "dark");
     }
 
     // =========================================================================
-    // 5. ANIMASI KURSOR MAGNETIK RINGAN (LAPTOP) & SENTUHAN (HP)
+    // 6. ANIMASI KURSOR MAGNETIK BIRU / HITAM RINGAN
     // =========================================================================
     function initCursorFX() {
       const canvas = document.getElementById("cursor-canvas");
@@ -872,7 +1070,7 @@
       const ripples = [];
       let mouse = { x: -200, y: -200, active: false }, ring = { x: -200, y: -200 };
       const isTouch = window.matchMedia("(pointer: coarse)").matches;
-      const colorRGB = () => document.documentElement.classList.contains("dark-theme") ? "96, 165, 250" : "17, 17, 17";
+      const colorRGB = () => document.documentElement.classList.contains("dark-theme") ? "59, 130, 246" : "37, 99, 235";
 
       const spawnRipple = (x, y) => ripples.push({ x, y, r: 4, alpha: 0.55, c: colorRGB() });
 
@@ -887,12 +1085,12 @@
           ring.x += (mouse.x - ring.x) * 0.2; ring.y += (mouse.y - ring.y) * 0.2;
           const c = colorRGB();
           ctx.beginPath(); ctx.arc(ring.x, ring.y, 16, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${c}, 0.45)`; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = `rgba(${c}, 0.5)`; ctx.lineWidth = 1.5; ctx.stroke();
           ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${c}, 0.9)`; ctx.fill();
+          ctx.fillStyle = `rgba(${c}, 0.95)`; ctx.fill();
         }
         for (let i = ripples.length - 1; i >= 0; i--) {
-          const r = ripples[i]; r.r += 2.1; r.alpha -= 0.032;
+          const r = ripples[i]; r.r += 2.2; r.alpha -= 0.032;
           if (r.alpha <= 0) { ripples.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(${r.c}, ${r.alpha})`; ctx.lineWidth = 1.6; ctx.stroke();
@@ -901,7 +1099,7 @@
     }
 
     // =========================================================================
-    // 6. DATA FOTO (CATBOX)
+    // 7. DATA FOTO (CATBOX)
     // =========================================================================
     const IMAGE_LINKS = {
       profil: "https://files.catbox.moe/0041ff.jpg",
@@ -1001,16 +1199,29 @@
       });
     }
 
-    function renderRecap() {
-      const container = document.getElementById("recap-grid");
-      container.innerHTML = "";
-      IMAGE_LINKS.recap.forEach((src, index) => {
-        const item = document.createElement("div");
-        item.className = "break-inside-avoid rounded-xl overflow-hidden border editorial-border bg-zinc-200 cursor-pointer group";
-        item.onclick = () => openLightbox("Recap Semua Kegiatan", IMAGE_LINKS.recap, index);
-        item.innerHTML = `<img src="${src}" alt="Recap Kegiatan ${index + 1}" class="w-full h-auto object-cover group-hover:scale-105 transition duration-500" />`;
-        container.appendChild(item);
-      });
+    // Render Activity Recap menjadi 2 Baris Marquee Berjalan
+    function renderRecapMarquee() {
+      const t1 = document.getElementById("recap-track-1");
+      const t2 = document.getElementById("recap-track-2");
+      if (!t1 || !t2) return;
+
+      const photos = IMAGE_LINKS.recap;
+      const half = Math.ceil(photos.length / 2);
+      const row1 = photos.slice(0, half);
+      const row2 = photos.slice(half);
+
+      const buildItems = (list, offset) => {
+        const doubled = [...list, ...list];
+        return doubled.map((src, i) => {
+          const realIdx = offset + (i % list.length);
+          return `<div class="marquee-item" onclick="openLightbox('Recap Semua Kegiatan', IMAGE_LINKS.recap, ${realIdx})">
+            <img src="${src}" alt="Recap Kegiatan ${realIdx + 1}" loading="lazy" />
+          </div>`;
+        }).join("");
+      };
+
+      t1.innerHTML = buildItems(row1, 0);
+      t2.innerHTML = buildItems(row2, half);
     }
 
     document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -1026,7 +1237,7 @@
     });
 
     // =========================================================================
-    // 7. FISIKA PEGAS ID CARD LANYARD
+    // 8. FISIKA PEGAS ID CARD LANYARD
     // =========================================================================
     function initInteractiveIdCard() {
       const card = document.getElementById("id-card-body");
@@ -1154,9 +1365,9 @@
     }
 
     // Init Semua Fitur
-    applyTheme(localStorage.getItem("portfolio-theme-v4") || "light");
+    applyTheme(localStorage.getItem("portfolio-theme-v5") || "light");
     renderGallery("all");
-    renderRecap();
+    renderRecapMarquee();
     initInteractiveIdCard();
     initCursorFX();
   </script>
