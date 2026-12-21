@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Three.js (Background 3D) -->
+  <!-- Three.js (Background 3D Tipis) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -21,46 +21,50 @@
 
   <style>
     :root {
-      --bg-main: #f3f3ef;
+      --bg-main: #fafaf9;
+      --grid-line: rgba(17, 17, 17, 0.045);
       --bg-alt: #ffffff;
       --bg-dark-band: #14171f;
       --text-main: #111111;
       --text-muted: #52525b;
       --border-line: rgba(17, 17, 17, 0.12);
       --accent: #1e40af;
-      --accent-hover: #1d4ed8;
-      --chip-bg: #e7e7e2;
-      --nav-bg: rgba(243, 243, 239, 0.86);
+      --chip-bg: #f4f4f5;
+      --nav-bg: rgba(255, 255, 255, 0.88);
       --card-lanyard-bg: #ffffff;
-      --stack-1: #e4e4e0;
-      --stack-2: #d6d6d0;
-      --three-color: #1e40af;
+      --stack-1: #f4f4f5;
+      --stack-2: #e4e4e7;
     }
 
     html.dark-theme {
       --bg-main: #0f1014;
+      --grid-line: rgba(255, 255, 255, 0.05);
       --bg-alt: #16181f;
       --bg-dark-band: #1c1f28;
       --text-main: #f4f4f5;
       --text-muted: #a1a1aa;
       --border-line: rgba(255, 255, 255, 0.12);
       --accent: #3b82f6;
-      --accent-hover: #60a5fa;
       --chip-bg: rgba(255, 255, 255, 0.08);
-      --nav-bg: rgba(15, 16, 20, 0.86);
+      --nav-bg: rgba(15, 16, 20, 0.88);
       --card-lanyard-bg: #181a22;
       --stack-1: #232631;
       --stack-2: #1c1f28;
-      --three-color: #60a5fa;
     }
 
     * { box-sizing: border-box; }
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
+    /* Background Grid Bersih seperti tangkapan layar Premiumsufy */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-main);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-attachment: fixed;
       color: var(--text-main);
       overflow-x: hidden;
       transition: background-color 0.35s ease, color 0.35s ease;
@@ -72,7 +76,6 @@
       text-transform: uppercase;
     }
 
-    /* Background 3D & Cursor Canvas */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -91,66 +94,90 @@
     }
 
     /* =========================================================================
-       PRELOADER 3D KUBUS JATUH: "PORTOFOLIO MAULANA YUSUF"
+       OPENING LOADER ALA VIDEO (BOLA JATUH -> EXPAND -> HELLO! -> KOTAK KUNING -> I'm maulana)
        ========================================================================= */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background-color: #111318;
-      color: #f4f4f5;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #loader-ball {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #4b5563, #111827 72%, #030712);
+      transform: translateY(-60vh) scale(1);
+      z-index: 2;
+      pointer-events: none;
+    }
+    #loader-stage {
+      position: relative;
+      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      text-align: center;
+      color: #ffffff;
     }
-    .cube-scene {
-      width: 72px;
-      height: 72px;
-      perspective: 600px;
-    }
-    .cube-3d {
-      width: 100%;
-      height: 100%;
+    #loader-hello-wrap {
       position: relative;
-      transform-style: preserve-3d;
-      animation: cubeDropAndSpin 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px 14px;
     }
-    .cube-face {
+    #loader-hello {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    #loader-yellow-wipe {
       position: absolute;
-      width: 72px;
-      height: 72px;
-      border: 2px solid rgba(255, 255, 255, 0.75);
-      background: rgba(30, 64, 175, 0.25);
-      backdrop-filter: blur(4px);
+      inset: 0;
+      background-color: #facc15;
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 2;
     }
-    .face-front  { transform: translateZ(36px); }
-    .face-back   { transform: rotateY(180deg) translateZ(36px); }
-    .face-right  { transform: rotateY(90deg) translateZ(36px); }
-    .face-left   { transform: rotateY(-90deg) translateZ(36px); }
-    .face-top    { transform: rotateX(90deg) translateZ(36px); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(36px); }
-
-    @keyframes cubeDropAndSpin {
-      0% {
-        transform: translateY(-90px) rotateX(0deg) rotateY(0deg);
-        opacity: 0.2;
-      }
-      45% {
-        transform: translateY(10px) rotateX(180deg) rotateY(180deg);
-        opacity: 1;
-      }
-      65% {
-        transform: translateY(-14px) rotateX(240deg) rotateY(240deg);
-      }
-      85% {
-        transform: translateY(0px) rotateX(320deg) rotateY(320deg);
-      }
-      100% {
-        transform: translateY(0px) rotateX(360deg) rotateY(360deg);
-        opacity: 1;
-      }
+    #loader-name-wrap {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+    }
+    #loader-im {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      align-self: flex-start;
+      margin-bottom: -6px;
+      margin-left: 2px;
+    }
+    #loader-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    .loader-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(45px);
     }
 
     .editorial-border { border-color: var(--border-line); }
@@ -163,12 +190,10 @@
       border-color: var(--text-main);
       transform: translateY(-4px);
     }
-
     .about-band {
       background-color: var(--bg-dark-band);
       color: #f4f4f5;
     }
-
     .chip-editorial {
       background-color: var(--chip-bg);
       color: var(--text-main);
@@ -198,28 +223,16 @@
       -webkit-user-select: none;
     }
     #lanyard-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      overflow: visible;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 2; overflow: visible;
     }
     #id-card-body {
-      position: absolute;
-      top: 108px;
-      width: 274px;
-      border-radius: 16px;
-      background: var(--card-lanyard-bg);
+      position: absolute; top: 108px; width: 274px;
+      border-radius: 16px; background: var(--card-lanyard-bg);
       border: 1.5px solid var(--border-line);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.16);
-      cursor: grab;
-      touch-action: none;
-      z-index: 3;
-      transform-origin: 50% 0%;
-      will-change: transform;
-      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.14);
+      cursor: grab; touch-action: none; z-index: 3;
+      transform-origin: 50% 0%; will-change: transform; overflow: hidden;
     }
     #id-card-body:active { cursor: grabbing; }
 
@@ -227,15 +240,13 @@
     .photo-stack { position: relative; perspective: 1000px; }
     .photo-stack .stack-layer-2 {
       position: absolute; inset: 0; border-radius: 12px;
-      background: var(--stack-2);
-      border: 1px solid var(--border-line);
+      background: var(--stack-2); border: 1px solid var(--border-line);
       transform: translate(10px, -10px) rotate(2.5deg);
       transition: transform 0.35s ease; z-index: 1;
     }
     .photo-stack .stack-layer-1 {
       position: absolute; inset: 0; border-radius: 12px;
-      background: var(--stack-1);
-      border: 1px solid var(--border-line);
+      background: var(--stack-1); border: 1px solid var(--border-line);
       transform: translate(5px, -5px) rotate(1.2deg);
       transition: transform 0.35s ease; z-index: 2;
     }
@@ -258,21 +269,26 @@
 </head>
 <body class="antialiased">
 
-  <!-- PRELOADER KUBUS 3D JATUH -->
+  <!-- OPENING LOADER ALA VIDEO -->
   <div id="preloader">
-    <div class="cube-scene">
-      <div class="cube-3d">
-        <div class="cube-face face-front"></div>
-        <div class="cube-face face-back"></div>
-        <div class="cube-face face-right"></div>
-        <div class="cube-face face-left"></div>
-        <div class="cube-face face-top"></div>
-        <div class="cube-face face-bottom"></div>
+    <div id="loader-ball"></div>
+    <div id="loader-stage">
+      <div id="loader-hello-wrap">
+        <span id="loader-hello">HELLO!</span>
+        <div id="loader-yellow-wipe"></div>
       </div>
-    </div>
-    <div class="text-center space-y-1.5 px-4">
-      <p class="font-editorial text-2xl sm:text-3xl tracking-widest text-white">PORTOFOLIO MAULANA YUSUF</p>
-      <p class="text-[11px] font-mono uppercase tracking-[0.25em] text-zinc-400">Memuat Pengalaman Interaktif...</p>
+      <div id="loader-name-wrap">
+        <span id="loader-im">I'm</span>
+        <div id="loader-name">
+          <span class="loader-char">m</span>
+          <span class="loader-char">a</span>
+          <span class="loader-char">u</span>
+          <span class="loader-char">l</span>
+          <span class="loader-char">a</span>
+          <span class="loader-char">n</span>
+          <span class="loader-char">a</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -357,7 +373,7 @@
               Download CV (PDF)
             </a>
             <button type="button" onclick="openCvModal()"
-               class="px-6 py-3.5 rounded-full border editorial-border font-bold text-xs uppercase tracking-wider hover:opacity-75 transition">
+               class="px-6 py-3.5 rounded-full border editorial-border font-bold text-xs uppercase tracking-wider hover:opacity-75 transition bg-white/60 dark:bg-transparent">
               Pratinjau CV
             </button>
             <a href="#galeri"
@@ -487,7 +503,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <article class="editorial-card rounded-xl p-7 flex flex-col justify-between space-y-6 card-reveal">
+          <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between space-y-6 card-reveal">
             <div class="space-y-3">
               <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
                 <span style="color: var(--accent);">Project Manager</span>
@@ -505,7 +521,7 @@
             </div>
           </article>
 
-          <article class="editorial-card rounded-xl p-7 flex flex-col justify-between space-y-6 card-reveal">
+          <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between space-y-6 card-reveal">
             <div class="space-y-3">
               <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
                 <span style="color: var(--accent);">Founder</span>
@@ -523,7 +539,7 @@
             </div>
           </article>
 
-          <article class="editorial-card rounded-xl p-7 flex flex-col justify-between space-y-6 card-reveal">
+          <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between space-y-6 card-reveal">
             <div class="space-y-3">
               <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
                 <span style="color: var(--accent);">Digital Marketing</span>
@@ -541,7 +557,7 @@
             </div>
           </article>
 
-          <article class="editorial-card rounded-xl p-7 flex flex-col justify-between space-y-6 card-reveal">
+          <article class="editorial-card rounded-2xl p-7 flex flex-col justify-between space-y-6 card-reveal">
             <div class="space-y-3">
               <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
                 <span style="color: var(--accent);">Organisasi</span>
@@ -780,36 +796,85 @@
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
-    // Setiap klik bar menu langsung scroll mulus ke section tujuan
     document.querySelectorAll('a.nav-scroll[href^="#"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        const targetId = link.getAttribute("href");
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          lenis.scrollTo(targetEl, { offset: -70, duration: 1.1 });
-        }
+        const targetEl = document.querySelector(link.getAttribute("href"));
+        if (targetEl) lenis.scrollTo(targetEl, { offset: -70, duration: 1.1 });
       });
     });
 
     // =========================================================================
-    // 2. PRELOADER 3D KUBUS JATUH
+    // 2. OPENING LOADER ALA VIDEO (BOLA JATUH -> EXPAND -> HELLO! -> KUNING -> I'm maulana)
     // =========================================================================
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        const preloader = document.getElementById("preloader");
-        if (!preloader) return;
-        gsap.to(preloader, {
-          yPercent: -100,
-          duration: 0.85,
-          ease: "power4.inOut",
-          onComplete: () => {
-            preloader.style.display = "none";
-            initWordReveal();
-          }
-        });
-      }, 1500);
-    });
+    function playOpeningLoader() {
+      const preloader = document.getElementById("preloader");
+      if (!preloader) return;
+      lenis.stop();
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          gsap.to(preloader, {
+            opacity: 0,
+            duration: 0.65,
+            ease: "power2.inOut",
+            onComplete: () => {
+              preloader.style.display = "none";
+              lenis.start();
+              initWordReveal();
+            }
+          });
+        }
+      });
+
+      // 1. Bola jatuh dari atas & memantul ringan
+      tl.to("#loader-ball", {
+        y: 0,
+        duration: 0.65,
+        ease: "bounce.out"
+      })
+      // 2. Bola membesar memenuhi seluruh layar menjadi background gelap slate
+      .to("#loader-ball", {
+        scale: 55,
+        duration: 0.75,
+        ease: "power3.inOut"
+      })
+      // 3. Muncul teks HELLO!
+      .to("#loader-hello", {
+        opacity: 1,
+        scale: 1,
+        duration: 0.4,
+        ease: "back.out(1.7)"
+      })
+      .to({}, { duration: 0.35 })
+      // 4. Kotak kuning menyapu masuk menutupi HELLO!
+      .to("#loader-yellow-wipe", {
+        scaleX: 1,
+        duration: 0.32,
+        ease: "power3.inOut"
+      })
+      .set("#loader-hello", { opacity: 0 })
+      // 5. Kotak kuning menyapu keluar
+      .to("#loader-yellow-wipe", {
+        scaleX: 0,
+        transformOrigin: "right center",
+        duration: 0.32,
+        ease: "power3.inOut"
+      })
+      // 6. Muncul "I'm" + "maulana" huruf demi huruf
+      .to("#loader-name-wrap", { opacity: 1, duration: 0.1 })
+      .fromTo("#loader-im", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" })
+      .to(".loader-char", {
+        opacity: 1,
+        y: 0,
+        duration: 0.42,
+        stagger: 0.055,
+        ease: "power3.out"
+      }, "-=0.15")
+      .to({}, { duration: 0.55 });
+    }
+
+    window.addEventListener("load", playOpeningLoader);
 
     // =========================================================================
     // 3. GSAP + SCROLLTRIGGER: JUDUL MUNCUL PER KATA SAAT DI-SCROLL
@@ -825,11 +890,7 @@
           heading.querySelectorAll(".word-inner"),
           { yPercent: 115, opacity: 0 },
           {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.08,
-            ease: "power3.out",
+            yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.08, ease: "power3.out",
             scrollTrigger: { trigger: heading, start: "top 88%", once: true }
           }
         );
@@ -840,10 +901,7 @@
           card,
           { y: 36, opacity: 0 },
           {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
+            y: 0, opacity: 1, duration: 0.7, ease: "power2.out",
             scrollTrigger: { trigger: card, start: "top 90%", once: true }
           }
         );
@@ -851,7 +909,7 @@
     }
 
     // =========================================================================
-    // 4. TEMA TERANG / GELAP + SINKRON WARNA BACKGROUND 3D
+    // 4. TEMA TERANG (DEFAULT) / GELAP + SINKRON WARNA BACKGROUND 3D
     // =========================================================================
     let threeMeshMat = null, threeParticlesMat = null;
 
@@ -861,25 +919,23 @@
       const iconMoon = document.getElementById("icon-moon");
       if (theme === "dark") {
         htmlEl.classList.add("dark-theme");
-        iconSun.classList.remove("hidden");
-        iconMoon.classList.add("hidden");
-        if (threeMeshMat) { threeMeshMat.color.setHex(0x60a5fa); threeMeshMat.opacity = 0.18; }
-        if (threeParticlesMat) { threeParticlesMat.color.setHex(0x93c5fd); threeParticlesMat.opacity = 0.45; }
+        iconSun.classList.remove("hidden"); iconMoon.classList.add("hidden");
+        if (threeMeshMat) { threeMeshMat.color.setHex(0x60a5fa); threeMeshMat.opacity = 0.14; }
+        if (threeParticlesMat) { threeParticlesMat.color.setHex(0x93c5fd); threeParticlesMat.opacity = 0.35; }
       } else {
         htmlEl.classList.remove("dark-theme");
-        iconSun.classList.add("hidden");
-        iconMoon.classList.remove("hidden");
-        if (threeMeshMat) { threeMeshMat.color.setHex(0x1e40af); threeMeshMat.opacity = 0.12; }
-        if (threeParticlesMat) { threeParticlesMat.color.setHex(0x1e3a8a); threeParticlesMat.opacity = 0.32; }
+        iconSun.classList.add("hidden"); iconMoon.classList.remove("hidden");
+        if (threeMeshMat) { threeMeshMat.color.setHex(0x111827); threeMeshMat.opacity = 0.07; }
+        if (threeParticlesMat) { threeParticlesMat.color.setHex(0x111827); threeParticlesMat.opacity = 0.18; }
       }
-      localStorage.setItem("portfolio-theme-v2", theme);
+      localStorage.setItem("portfolio-theme-v3", theme);
     }
     function toggleTheme() {
       applyTheme(document.documentElement.classList.contains("dark-theme") ? "light" : "dark");
     }
 
     // =========================================================================
-    // 5. BACKGROUND 3D THREE.JS (GEOMETRI & PARTIKEL EDITORIAL)
+    // 5. BACKGROUND 3D THREE.JS (MINIMALIS HALUS DI ATAS GRID)
     // =========================================================================
     function initThreeBackground() {
       if (typeof THREE === "undefined") return;
@@ -892,25 +948,25 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      const geo = new THREE.IcosahedronGeometry(5.8, 1);
-      threeMeshMat = new THREE.MeshBasicMaterial({ color: 0x1e40af, wireframe: true, transparent: true, opacity: 0.12 });
+      const geo = new THREE.IcosahedronGeometry(5.6, 1);
+      threeMeshMat = new THREE.MeshBasicMaterial({ color: 0x111827, wireframe: true, transparent: true, opacity: 0.07 });
       const mesh = new THREE.Mesh(geo, threeMeshMat);
       mesh.position.set(5.5, 0.5, -3);
       scene.add(mesh);
 
       const pGeo = new THREE.BufferGeometry();
-      const count = 380;
+      const count = 260;
       const pos = new Float32Array(count * 3);
       for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 44;
       pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      threeParticlesMat = new THREE.PointsMaterial({ color: 0x1e3a8a, size: 0.08, transparent: true, opacity: 0.32 });
+      threeParticlesMat = new THREE.PointsMaterial({ color: 0x111827, size: 0.07, transparent: true, opacity: 0.18 });
       const particles = new THREE.Points(pGeo, threeParticlesMat);
       scene.add(particles);
 
       let mx = 0, my = 0;
       window.addEventListener("mousemove", (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 0.55;
-        my = (e.clientY / window.innerHeight - 0.5) * 0.55;
+        mx = (e.clientX / window.innerWidth - 0.5) * 0.45;
+        my = (e.clientY / window.innerHeight - 0.5) * 0.45;
       });
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -920,9 +976,8 @@
 
       (function animate() {
         requestAnimationFrame(animate);
-        mesh.rotation.x += 0.0018;
-        mesh.rotation.y += 0.0025;
-        particles.rotation.y -= 0.0007;
+        mesh.rotation.x += 0.0016; mesh.rotation.y += 0.0022;
+        particles.rotation.y -= 0.0006;
         scene.rotation.y += (mx - scene.rotation.y) * 0.04;
         scene.rotation.x += (my - scene.rotation.x) * 0.04;
         renderer.render(scene, camera);
@@ -944,8 +999,7 @@
       let mouse = { x: -200, y: -200, active: false }, ring = { x: -200, y: -200 };
       const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
-      const colorRGB = () => document.documentElement.classList.contains("dark-theme") ? "96, 165, 250" : "30, 64, 175";
-
+      const colorRGB = () => document.documentElement.classList.contains("dark-theme") ? "96, 165, 250" : "17, 17, 17";
       const spawnParticles = (x, y, n = 2) => {
         const c = colorRGB();
         for (let i = 0; i < n; i++) {
@@ -953,24 +1007,20 @@
           particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, size: Math.random() * 2.4 + 1, alpha: 0.9, c });
         }
       };
-      const spawnRipple = (x, y) => ripples.push({ x, y, r: 4, alpha: 0.7, c: colorRGB() });
+      const spawnRipple = (x, y) => ripples.push({ x, y, r: 4, alpha: 0.65, c: colorRGB() });
 
-      window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
-        spawnParticles(e.clientX, e.clientY, 1);
-      });
-      window.addEventListener("mousedown", (e) => { spawnRipple(e.clientX, e.clientY); spawnParticles(e.clientX, e.clientY, 7); });
-      window.addEventListener("touchstart", (e) => { const t = e.touches[0]; if (t) { spawnRipple(t.clientX, t.clientY); spawnParticles(t.clientX, t.clientY, 7); } }, { passive: true });
+      window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; spawnParticles(e.clientX, e.clientY, 1); });
+      window.addEventListener("mousedown", (e) => { spawnRipple(e.clientX, e.clientY); spawnParticles(e.clientX, e.clientY, 6); });
+      window.addEventListener("touchstart", (e) => { const t = e.touches[0]; if (t) { spawnRipple(t.clientX, t.clientY); spawnParticles(t.clientX, t.clientY, 6); } }, { passive: true });
 
       (function loop() {
         requestAnimationFrame(loop);
         ctx.clearRect(0, 0, w, h);
         if (!isTouch && mouse.active) {
-          ring.x += (mouse.x - ring.x) * 0.2;
-          ring.y += (mouse.y - ring.y) * 0.2;
+          ring.x += (mouse.x - ring.x) * 0.2; ring.y += (mouse.y - ring.y) * 0.2;
           const c = colorRGB();
-          ctx.beginPath(); ctx.arc(ring.x, ring.y, 17, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${c}, 0.55)`; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.beginPath(); ctx.arc(ring.x, ring.y, 16, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${c}, 0.5)`; ctx.lineWidth = 1.5; ctx.stroke();
           ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${c}, 0.95)`; ctx.fill();
         }
@@ -978,7 +1028,7 @@
           const r = ripples[i]; r.r += 2.2; r.alpha -= 0.035;
           if (r.alpha <= 0) { ripples.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${r.c}, ${r.alpha})`; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = `rgba(${r.c}, ${r.alpha})`; ctx.lineWidth = 1.8; ctx.stroke();
         }
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i]; p.x += p.vx; p.y += p.vy; p.alpha -= 0.032; p.size *= 0.96;
@@ -998,60 +1048,48 @@
         {
           title: "Daily Dessert — Produk", category: "bisnis", tag: "Bisnis",
           photos: [
-            "https://files.catbox.moe/i9ai0n.jpg",
-            "https://files.catbox.moe/kuza92.jpg",
-            "https://files.catbox.moe/jgifwp.jpg",
-            "https://files.catbox.moe/0dcg5p.jpg",
+            "https://files.catbox.moe/i9ai0n.jpg", "https://files.catbox.moe/kuza92.jpg",
+            "https://files.catbox.moe/jgifwp.jpg", "https://files.catbox.moe/0dcg5p.jpg",
             "https://files.catbox.moe/acamvv.jpg"
           ]
         },
         {
           title: "Dailydessert — Sistem & Tim", category: "bisnis", tag: "Bisnis",
           photos: [
-            "https://files.catbox.moe/i9ai0n.jpg",
-            "https://files.catbox.moe/ub70vn.jpg",
-            "https://files.catbox.moe/vtd6lx.jpg",
-            "https://files.catbox.moe/9wgffx.jpg",
+            "https://files.catbox.moe/i9ai0n.jpg", "https://files.catbox.moe/ub70vn.jpg",
+            "https://files.catbox.moe/vtd6lx.jpg", "https://files.catbox.moe/9wgffx.jpg",
             "https://files.catbox.moe/kuza92.jpg"
           ]
         },
         {
           title: "Premiumsuffy — Ritel & Digital", category: "bisnis", tag: "Bisnis",
           photos: [
-            "https://files.catbox.moe/py27ng.jpg",
-            "https://files.catbox.moe/p6ts2h.jpg",
-            "https://files.catbox.moe/2xljwt.jpg",
-            "https://files.catbox.moe/py27ng.jpg",
+            "https://files.catbox.moe/py27ng.jpg", "https://files.catbox.moe/p6ts2h.jpg",
+            "https://files.catbox.moe/2xljwt.jpg", "https://files.catbox.moe/py27ng.jpg",
             "https://files.catbox.moe/2xljwt.jpg"
           ]
         },
         {
           title: "Gensmart", category: "organisasi", tag: "Organisasi",
           photos: [
-            "https://files.catbox.moe/73fcwt.jpg",
-            "https://files.catbox.moe/yhlggd.jpg",
-            "https://files.catbox.moe/7rtuv8.jpg",
-            "https://files.catbox.moe/kbqks2.jpg",
+            "https://files.catbox.moe/73fcwt.jpg", "https://files.catbox.moe/yhlggd.jpg",
+            "https://files.catbox.moe/7rtuv8.jpg", "https://files.catbox.moe/kbqks2.jpg",
             "https://files.catbox.moe/t5i2dy.jpg"
           ]
         },
         {
           title: "Duta Parlemen", category: "organisasi", tag: "Duta Parlemen",
           photos: [
-            "https://files.catbox.moe/ikj5ui.jpg",
-            "https://files.catbox.moe/r37bfq.jpg",
-            "https://files.catbox.moe/b89z3y.jpg",
-            "https://files.catbox.moe/nx0rle.jpg",
+            "https://files.catbox.moe/ikj5ui.jpg", "https://files.catbox.moe/r37bfq.jpg",
+            "https://files.catbox.moe/b89z3y.jpg", "https://files.catbox.moe/nx0rle.jpg",
             "https://files.catbox.moe/100qky.jpg"
           ]
         },
         {
           title: "Creshome", category: "organisasi", tag: "Organisasi & Event",
           photos: [
-            "https://files.catbox.moe/fuenuo.jpg",
-            "https://files.catbox.moe/mixf29.jpg",
-            "https://files.catbox.moe/9vv4pu.jpg",
-            "https://files.catbox.moe/5m737i.jpg",
+            "https://files.catbox.moe/fuenuo.jpg", "https://files.catbox.moe/mixf29.jpg",
+            "https://files.catbox.moe/9vv4pu.jpg", "https://files.catbox.moe/5m737i.jpg",
             "https://files.catbox.moe/r7u383.jpg"
           ]
         }
@@ -1256,7 +1294,7 @@
 
     // Init Semua Fitur
     initThreeBackground();
-    applyTheme(localStorage.getItem("portfolio-theme-v2") || "light");
+    applyTheme(localStorage.getItem("portfolio-theme-v3") || "light");
     renderGallery("all");
     renderRecap();
     initInteractiveIdCard();
