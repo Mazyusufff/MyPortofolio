@@ -6,7 +6,7 @@
   <title>Maulana Yusuf — Portofolio</title>
   <meta name="description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Manajemen Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder Premiumsuffy." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Editorial Tegas + Serif Italic ala Video Referensi -->
+  <!-- Font Editorial Tegas + Serif Italic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -283,10 +283,10 @@
       will-change: transform;
     }
     .marquee-left {
-      animation: scrollLeft 34s linear infinite;
+      animation: scrollLeft 42s linear infinite;
     }
     .marquee-right {
-      animation: scrollRight 38s linear infinite;
+      animation: scrollRight 46s linear infinite;
     }
     .marquee-wrapper:hover .marquee-track,
     .marquee-wrapper:active .marquee-track {
@@ -855,7 +855,7 @@
 
   <!-- PEMUTAR MUSIK LATAR -->
   <audio id="bg-music" loop preload="auto">
-    <source src="https://files.catbox.moe/eim03w.mp3" type="audio/mpeg" />
+    <source src="https://files.catbox.moe/50tglp.mp3" type="audio/mpeg" />
   </audio>
   <button type="button" id="music-toggle" onclick="toggleMusic()"
           class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full border editorial-border shadow-lg transition"
@@ -949,7 +949,7 @@
     window.addEventListener("load", playOpeningLoader);
 
     // =========================================================================
-    // 3. TYPEWRITER PERAN DI HERO (ALA VIDEO REFERENSI)
+    // 3. TYPEWRITER PERAN DI HERO
     // =========================================================================
     function startTypewriter() {
       const target = document.getElementById("typewriter-role");
@@ -1057,7 +1057,7 @@
     }
 
     // =========================================================================
-    // 6. ANIMASI KURSOR MAGNETIK BIRU / HITAM RINGAN
+    // 6. ANIMASI KURSOR MAGNETIK BIRU RINGAN
     // =========================================================================
     function initCursorFX() {
       const canvas = document.getElementById("cursor-canvas");
@@ -1099,7 +1099,7 @@
     }
 
     // =========================================================================
-    // 7. DATA FOTO (CATBOX)
+    // 7. DATA FOTO (CATBOX) — 18 FOTO RECAP
     // =========================================================================
     const IMAGE_LINKS = {
       profil: "https://files.catbox.moe/0041ff.jpg",
@@ -1159,7 +1159,10 @@
         "https://files.catbox.moe/ikj5ui.jpg", "https://files.catbox.moe/r37bfq.jpg",
         "https://files.catbox.moe/b89z3y.jpg", "https://files.catbox.moe/73fcwt.jpg",
         "https://files.catbox.moe/yhlggd.jpg", "https://files.catbox.moe/7rtuv8.jpg",
-        "https://files.catbox.moe/kbqks2.jpg", "https://files.catbox.moe/t5i2dy.jpg"
+        "https://files.catbox.moe/kbqks2.jpg", "https://files.catbox.moe/t5i2dy.jpg",
+        "https://files.catbox.moe/6e75vd.jpg", "https://files.catbox.moe/gjcngm.jpg",
+        "https://files.catbox.moe/prmjzp.jpg", "https://files.catbox.moe/sb7pmc.jpg",
+        "https://files.catbox.moe/lxnapo.jpg", "https://files.catbox.moe/av7uip.jpg"
       ]
     };
 
@@ -1199,7 +1202,7 @@
       });
     }
 
-    // Render Activity Recap menjadi 2 Baris Marquee Berjalan
+    // Render Activity Recap menjadi 2 Baris Marquee Berjalan (9 atas, 9 bawah)
     function renderRecapMarquee() {
       const t1 = document.getElementById("recap-track-1");
       const t2 = document.getElementById("recap-track-2");
