@@ -380,6 +380,7 @@
       </a>
       <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
         <a href="#tentang" class="nav-scroll hover:text-current transition">Tentang</a>
+        <a href="#skill" class="nav-scroll hover:text-current transition">Skill</a>
         <a href="#proyek" class="nav-scroll hover:text-current transition">Proyek</a>
         <a href="#galeri" class="nav-scroll hover:text-current transition">Galeri</a>
         <a href="#recap" class="nav-scroll hover:text-current transition">Recap</a>
@@ -560,6 +561,123 @@
         </div>
       </div>
     </section>
+
+    <!-- ===================== SKILLS KEYBOARD 3D ===================== -->
+<section id="skill">
+  <style>
+    #skill{position:relative;overflow:hidden;background:#050507;color:#f8fafc;padding:88px 16px 64px;text-align:center}
+    #skill h2{margin:0;font:700 clamp(3.2rem,11vw,6rem)/1 'Oswald',sans-serif;background:linear-gradient(#e5e7eb,#4b5563);-webkit-background-clip:text;background-clip:text;color:transparent}
+    #skill .sk-hint{margin:8px 0 0;font-size:12px;color:#94a3b8}
+    #skill .sk-wrap{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+    #skill .sk-info{flex:1 1 280px;min-height:170px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-8deg)}
+    #skill .sk-name{font:700 clamp(2.2rem,6vw,4.2rem)/1.05 'Oswald',sans-serif}
+    #skill .sk-desc{margin:10px auto 0;max-width:300px;font-size:15px;color:#cbd5e1}
+    #skill .sk-pop{animation:skPop .3s ease-out}
+    @keyframes skPop{from{opacity:0;transform:translateY(18px)}}
+
+    #skill .sk-stage{--k:clamp(46px,12.5vw,76px);flex:0 1 600px;height:calc(var(--k)*6.6);display:flex;align-items:center;justify-content:center;perspective:1400px}
+    #skill .sk-float{transform-style:preserve-3d;animation:skFloat 5s ease-in-out infinite}
+    @keyframes skFloat{50%{transform:translateY(-12px)}}
+    #skill .sk-board{display:grid;grid-template-columns:repeat(5,var(--k));grid-auto-rows:var(--k);gap:8px;padding:12px;border-radius:18px;background:#17171c;box-shadow:-18px 26px 0 #0c0c10,-30px 50px 60px #000;transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(-30deg);transition:transform .8s cubic-bezier(.2,1,.3,1)}
+    #skill .sk-stage:not(.in) .sk-board{transform:rotateX(70deg) rotateZ(-80deg) scale(.5)}
+
+    #skill .sk-key{position:relative;width:100%;height:100%;border:0;border-radius:9px;padding:0;background:var(--c);color:#fff;cursor:pointer;transform-style:preserve-3d;transform:translateZ(20px);transition:transform .09s;touch-action:manipulation}
+    #skill .sk-key::before,#skill .sk-key::after{content:"";position:absolute;background:var(--c)}
+    #skill .sk-key::before{left:3px;right:3px;top:100%;height:20px;transform-origin:top;transform:rotateX(-90deg);filter:brightness(.6)}
+    #skill .sk-key::after{top:3px;bottom:3px;right:100%;width:20px;transform-origin:right;transform:rotateY(-90deg);filter:brightness(.42)}
+    #skill .sk-key svg{width:52%;height:52%;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+    #skill .sk-key.on{transform:translateZ(7px);box-shadow:0 0 24px var(--c)}
+    #skill .sk-key:focus-visible{outline:3px solid #fff}
+    @media (prefers-reduced-motion:reduce){#skill .sk-float,#skill .sk-pop{animation:none}#skill .sk-board{transition:none}}
+  </style>
+
+  <h2>SKILLS</h2>
+  <p class="sk-hint">(hint: tekan salah satu tombol)</p>
+  <div class="sk-wrap">
+    <div class="sk-info" aria-live="polite">
+      <div>
+        <div class="sk-name">My Skills</div>
+        <p class="sk-desc">Sentuh atau arahkan kursor ke tombol.</p>
+      </div>
+    </div>
+    <div class="sk-stage"><div class="sk-float"><div class="sk-board"></div></div></div>
+  </div>
+
+  <script>
+  (() => {
+    const root = document.getElementById("skill");
+    const board = root.querySelector(".sk-board");
+    const stage = root.querySelector(".sk-stage");
+    const info = root.querySelector(".sk-info > div");
+
+    // [nama, deskripsi, warna, ikon] — urutan = 5 tombol per baris
+    const skills = [
+      ["Project Management","Dari rencana sampai jadi, sesuai target.","#2563eb","M5 4h14v17H5zM9 2h6v4H9zM8 13l3 3 5-6"],
+      ["Leadership","Memimpin tim, bukan cuma menyuruh.","#7c3aed","M5 21V4h13l-3 4 3 4H5"],
+      ["Komunikasi","Pesan jelas, tim pun sejalan.","#0d9488","M4 4h16v12H10l-5 4v-4H4zM8 9h8M8 12h5"],
+      ["Kerja Sama Tim","Lintas divisi, satu tujuan.","#16a34a","M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-8 12-8 12 0M16 11a3 3 0 000-6M17 14c3 0 4 3 4 6"],
+      ["Adaptasi","Situasi berubah? Langsung menyesuaikan.","#0891b2","M20 8a8 8 0 00-15 1M4 16a8 8 0 0015-1M20 3v5h-5M4 21v-5h5"],
+
+      ["Digital Marketing","Menjangkau audiens yang tepat.","#ea580c","M4 10v4h4l9 5V5L8 10zM20 9v6M7 14l2 6"],
+      ["Social Media","Mengelola akun agar tetap hidup.","#db2777","M6 9a3 3 0 100 6 3 3 0 000-6zM18 3a3 3 0 100 6 3 3 0 000-6zM18 15a3 3 0 100 6 3 3 0 000-6zM9 11l6-4M9 13l6 4"],
+      ["Konten & Campaign","Ide konten yang mendorong penjualan.","#dc2626","M4 5h16v14H4zM10 9l5 3-5 3z"],
+      ["Canva","Desain promosi yang cepat dan rapi.","#0e7490","M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"],
+      ["Desain Grafis","Poster, logo, dan visual brand.","#9333ea","M12 3l9 9-9 9-9-9zM12 8a4 4 0 100 8 4 4 0 000-8z"],
+
+      ["Branding","Membangun identitas yang diingat.","#ca8a04","M12 3l3 6 6 1-4.500 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"],
+      ["E-Commerce","Kelola katalog dan pesanan marketplace.","#059669","M3 4h3l2 11h10l3-8H7M9 20h.1M17 20h.1"],
+      ["Web App","Aplikasi web untuk operasional bisnis.","#1d4ed8","M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"],
+      ["Kalkulator HPP","Hitung modal dulu, baru tentukan harga.","#c2410c","M5 3h14v18H5zM8 7h8M8 12h.1M12 12h.1M16 12h.1M8 17h.1M12 17h.1M16 17h.1"],
+      ["Stock Opname","Stok tercatat, selisih ketahuan.","#4b5563","M4 8l8-5 8 5v8l-8 5-8-5zM4 8l8 5 8-5M12 13v8"],
+
+      ["Administrasi","Data dan dokumen tertata.","#475569","M3 6h7l2 3h9v11H3z"],
+      ["Manajemen Waktu","Prioritas jelas, tenggat aman.","#be123c","M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l4 2"],
+      ["Problem Solving","Cari akar masalah, lalu bereskan.","#65a30d","M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11z"],
+      ["Manajemen Resep","Takaran konsisten, rasa terjaga.","#b45309","M5 4h14v17H5zM9 4v17M12 9h4M12 13h4"],
+      ["Arus Kas Tim","Pemasukan dan pengeluaran terpantau.","#15803d","M3 7h18v12H3zM3 7l13-4v4M16 13h.1"]
+    ];
+
+    const codes = [..."12345QWERTASDFGZXCVB"];
+    let active;
+
+    function show(i) {
+      const [name, desc] = skills[i];
+      if (active) active.classList.remove("on");
+      active = board.children[i];
+      active.classList.add("on");
+      info.innerHTML = `<div class="sk-name">${name}</div><p class="sk-desc">${desc}</p>`;
+      info.classList.remove("sk-pop"); void info.offsetWidth; info.classList.add("sk-pop");
+    }
+
+    skills.forEach(([name, , color, icon], i) => {
+      const key = document.createElement("button");
+      key.type = "button";
+      key.className = "sk-key";
+      key.style.setProperty("--c", color);
+      key.setAttribute("aria-label", name);
+      key.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icon}"/></svg>`;
+      key.addEventListener("pointerenter", () => show(i));
+      key.addEventListener("click", () => show(i));
+      key.addEventListener("focus", () => show(i));
+      board.appendChild(key);
+    });
+
+    let visible = false;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) stage.classList.add("in");
+    }, { threshold: 0.2 }).observe(stage);
+
+    // Keyboard fisik: 1-5, Q-T, A-G, Z-B
+    document.addEventListener("keydown", (e) => {
+      if (!visible || e.ctrlKey || e.metaKey || e.altKey) return;
+      const i = codes.indexOf(e.key.toUpperCase());
+      if (i > -1) show(i);
+    });
+  })();
+  </script>
+</section>
+<!-- =================== AKHIR SKILLS KEYBOARD =================== -->
 
     <!-- PROYEK PILIHAN -->
     <section id="proyek" class="py-24 px-5 border-b editorial-border">
