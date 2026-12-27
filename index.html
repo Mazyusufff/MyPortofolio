@@ -4,7 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maulana Yusuf — Portofolio</title>
-  <meta name="description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Manajemen Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder Premiumsuffy." />
+  <meta name="description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Manajemen Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder PREMIUMSUFY." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://maulana-yusuf.my.id/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Maulana Yusuf" />
+  <meta property="og:title" content="Maulana Yusuf — Portofolio" />
+  <meta property="og:description" content="Portofolio resmi Maulana Yusuf — Mahasiswa S1 Manajemen Universitas Gunadarma, Project Manager, Digital Marketing, dan Founder PREMIUMSUFY." />
+  <meta property="og:url" content="https://maulana-yusuf.my.id/" />
+  <meta property="og:image" content="https://files.catbox.moe/0041ff.jpg" />
+
+  <!-- Schema JSON-LD: Person + WebSite (Terhubung ke PREMIUMSUFY) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://maulana-yusuf.my.id/#person",
+        "name": "Maulana Yusuf",
+        "alternateName": ["Yusuf"],
+        "url": "https://maulana-yusuf.my.id/",
+        "image": [
+          "https://files.catbox.moe/0041ff.jpg",
+          "https://files.catbox.moe/wzy08n.jpg",
+          "https://files.catbox.moe/1134r0.JPG"
+        ],
+        "email": "mailto:maulysf205@gmail.com",
+        "sameAs": [
+          "https://premiumsufy.web.id/",
+          "https://www.instagram.com/xsuffy_/"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Gunadarma",
+          "department": "Manajemen"
+        },
+        "affiliation": [
+          { "@type": "Organization", "name": "Universitas Gunadarma" },
+          { "@type": "Organization", "name": "PREMIUMSUFY", "url": "https://premiumsufy.web.id/" },
+          { "@type": "Organization", "name": "Daily Dessert" },
+          { "@type": "Organization", "name": "Creshome" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://maulana-yusuf.my.id/#website",
+        "name": "Maulana Yusuf — Portofolio",
+        "url": "https://maulana-yusuf.my.id/",
+        "author": { "@id": "https://maulana-yusuf.my.id/#person" },
+        "inLanguage": "id-ID"
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Editorial Tegas + Serif Italic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -610,7 +667,6 @@
     const stage = root.querySelector(".sk-stage");
     const info = root.querySelector(".sk-info > div");
 
-    // [nama, deskripsi, warna, ikon] — urutan = 5 tombol per baris
     const skills = [
       ["Project Management","Dari rencana sampai jadi, sesuai target.","#2563eb","M5 4h14v17H5zM9 2h6v4H9zM8 13l3 3 5-6"],
       ["Leadership","Memimpin tim, bukan cuma menyuruh.","#7c3aed","M5 21V4h13l-3 4 3 4H5"],
@@ -668,7 +724,6 @@
       if (visible) stage.classList.add("in");
     }, { threshold: 0.2 }).observe(stage);
 
-    // Keyboard fisik: 1-5, Q-T, A-G, Z-B
     document.addEventListener("keydown", (e) => {
       if (!visible || e.ctrlKey || e.metaKey || e.altKey) return;
       const i = codes.indexOf(e.key.toUpperCase());
@@ -798,11 +853,9 @@
       </div>
 
       <div class="space-y-4">
-        <!-- Baris 1: Berjalan ke Kiri -->
         <div class="marquee-wrapper">
           <div id="recap-track-1" class="marquee-track marquee-left"></div>
         </div>
-        <!-- Baris 2: Berjalan ke Kanan -->
         <div class="marquee-wrapper">
           <div id="recap-track-2" class="marquee-track marquee-right"></div>
         </div>
@@ -866,7 +919,7 @@
     &copy; 2026 Maulana Yusuf. Seluruh hak cipta dilindungi.
   </footer>
 
-  <!-- LIGHTBOX CAROUSEL (TOMBOL X FIXED SELALU TERLIHAT) -->
+  <!-- LIGHTBOX CAROUSEL -->
   <div id="lightbox-modal" class="fixed inset-0 z-[9990] hidden bg-black/95 backdrop-blur-md items-center justify-center p-4">
     <button type="button" onclick="closeLightbox()"
             aria-label="Tutup Galeri"
@@ -890,7 +943,7 @@
     </div>
   </div>
 
-  <!-- MODAL PRATINJAU CV (TOMBOL X FIXED SELALU TERLIHAT) -->
+  <!-- MODAL PRATINJAU CV -->
   <div id="cv-modal" class="fixed inset-0 z-[9990] hidden bg-black/85 backdrop-blur-md items-start justify-center p-4 pt-16 overflow-y-auto">
     <button type="button" onclick="closeCvModal()"
             aria-label="Tutup Pratinjau CV"
@@ -987,9 +1040,6 @@
   </button>
 
   <script>
-    // =========================================================================
-    // 1. LENIS SMOOTH SCROLL + INTEGRASI GSAP SCROLLTRIGGER + KLIK MENU
-    // =========================================================================
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -1009,9 +1059,6 @@
       });
     });
 
-    // =========================================================================
-    // 2. OPENING LOADER (PUTIH / HITAM / BIRU + PERSENTASE 0% -> 100%)
-    // =========================================================================
     function playOpeningLoader() {
       const preloader = document.getElementById("preloader");
       const percentEl = document.getElementById("loader-percent");
@@ -1035,40 +1082,20 @@
         }
       });
 
-      tl.to("#loader-welcome", {
-        y: 0,
-        opacity: 1,
-        duration: 0.55,
-        ease: "power3.out"
-      })
-      .to(".loader-word", {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        stagger: 0.14,
-        ease: "power4.out"
-      }, "-=0.25")
-      .to("#loader-bar-fill", {
-        scaleX: 1,
-        duration: 1.05,
-        ease: "power2.inOut"
-      }, "-=0.35")
-      .to(counter, {
-        val: 100,
-        duration: 1.05,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          if (percentEl) percentEl.textContent = `${Math.round(counter.val)}%`;
-        }
-      }, "<")
-      .to({}, { duration: 0.25 });
+      tl.to("#loader-welcome", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" })
+        .to(".loader-word", { y: 0, opacity: 1, duration: 0.7, stagger: 0.14, ease: "power4.out" }, "-=0.25")
+        .to("#loader-bar-fill", { scaleX: 1, duration: 1.05, ease: "power2.inOut" }, "-=0.35")
+        .to(counter, {
+          val: 100,
+          duration: 1.05,
+          ease: "power2.inOut",
+          onUpdate: () => { if (percentEl) percentEl.textContent = `${Math.round(counter.val)}%`; }
+        }, "<")
+        .to({}, { duration: 0.25 });
     }
 
     window.addEventListener("load", playOpeningLoader);
 
-    // =========================================================================
-    // 3. TYPEWRITER PERAN DI HERO
-    // =========================================================================
     function startTypewriter() {
       const target = document.getElementById("typewriter-role");
       if (!target) return;
@@ -1101,9 +1128,6 @@
       setTimeout(() => { deleting = true; tick(); }, 1600);
     }
 
-    // =========================================================================
-    // 4. GSAP + SCROLLTRIGGER: JUDUL MUNCUL PER KATA
-    // =========================================================================
     function initWordReveal() {
       document.querySelectorAll(".reveal-words").forEach((heading) => {
         if (heading.dataset.revealed) return;
@@ -1154,9 +1178,6 @@
       });
     }
 
-    // =========================================================================
-    // 5. TEMA TERANG (DEFAULT) / GELAP
-    // =========================================================================
     function applyTheme(theme) {
       const htmlEl = document.documentElement;
       const iconSun = document.getElementById("icon-sun");
@@ -1174,9 +1195,6 @@
       applyTheme(document.documentElement.classList.contains("dark-theme") ? "light" : "dark");
     }
 
-    // =========================================================================
-    // 6. ANIMASI KURSOR MAGNETIK BIRU RINGAN
-    // =========================================================================
     function initCursorFX() {
       const canvas = document.getElementById("cursor-canvas");
       if (!canvas) return;
@@ -1189,7 +1207,6 @@
       let mouse = { x: -200, y: -200, active: false }, ring = { x: -200, y: -200 };
       const isTouch = window.matchMedia("(pointer: coarse)").matches;
       const colorRGB = () => document.documentElement.classList.contains("dark-theme") ? "59, 130, 246" : "37, 99, 235";
-
       const spawnRipple = (x, y) => ripples.push({ x, y, r: 4, alpha: 0.55, c: colorRGB() });
 
       window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
@@ -1216,9 +1233,6 @@
       })();
     }
 
-    // =========================================================================
-    // 7. DATA FOTO (CATBOX) — 18 FOTO RECAP
-    // =========================================================================
     const IMAGE_LINKS = {
       profil: "https://files.catbox.moe/0041ff.jpg",
       galeri: [
@@ -1320,7 +1334,6 @@
       });
     }
 
-    // Render Activity Recap menjadi 2 Baris Marquee Berjalan (9 atas, 9 bawah)
     function renderRecapMarquee() {
       const t1 = document.getElementById("recap-track-1");
       const t2 = document.getElementById("recap-track-2");
@@ -1357,9 +1370,6 @@
       });
     });
 
-    // =========================================================================
-    // 8. FISIKA PEGAS ID CARD LANYARD
-    // =========================================================================
     function initInteractiveIdCard() {
       const card = document.getElementById("id-card-body");
       const strapLeft = document.getElementById("strap-left");
@@ -1408,7 +1418,6 @@
       })();
     }
 
-    // Lightbox & CV Modal
     let currentPhotos = [], currentIndex = 0;
     function openLightbox(title, photos, startIndex = 0) {
       currentPhotos = photos; currentIndex = startIndex;
@@ -1465,7 +1474,6 @@
       btn.textContent = "Tersalin!"; setTimeout(() => (btn.textContent = "Salin"), 2000);
     }
 
-    // Musik Latar
     const bgMusic = document.getElementById("bg-music");
     const musicLabel = document.getElementById("music-label");
     const musicBars = document.getElementById("music-bars");
@@ -1485,7 +1493,6 @@
       else { bgMusic.play().then(() => setMusicUI(true)).catch(() => {}); }
     }
 
-    // Init Semua Fitur
     applyTheme(localStorage.getItem("portfolio-theme-v5") || "light");
     renderGallery("all");
     renderRecapMarquee();
@@ -1518,7 +1525,6 @@
   btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
   tools.appendChild(btn);
 
-  // Isi menu otomatis mengikuti link di navbar
   const menu = document.createElement("div");
   menu.id = "m-menu";
   header.querySelectorAll("nav a").forEach((a) => {
