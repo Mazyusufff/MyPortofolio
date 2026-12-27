@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://premiumsufy.web.id/sitemap.xml
+Sitemap: https://maulana-yusuf.my.id/sitemap.xml
